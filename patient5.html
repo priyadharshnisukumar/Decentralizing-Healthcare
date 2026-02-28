@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Patient Digital Prescriptions List</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer base {
+            body {
+                font-family: 'Inter', sans-serif;
+                -webkit-tap-highlight-color: transparent;
+            }
+        }
+        .ios-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased min-h-screen">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden pb-24">
+<header class="sticky top-0 z-50 bg-white/80 dark:bg-background-dark/80 ios-blur border-b border-slate-200 dark:border-slate-800 px-4 py-4">
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center size-10 rounded-full active:bg-slate-100 dark:active:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-slate-700 dark:text-slate-200">arrow_back_ios_new</span>
+</button>
+<div>
+<h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">My Prescriptions</h1>
+<p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">Verified health records on blockchain</p>
+</div>
+</div>
+</header>
+<div class="px-4 pt-4">
+<div class="bg-slate-200/50 dark:bg-slate-800/50 flex items-center gap-2 px-3 py-2 rounded-lg">
+<span class="material-symbols-outlined text-slate-500 text-lg">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full p-0 placeholder:text-slate-500" placeholder="Search documents..." type="text"/>
+</div>
+</div>
+<main class="flex-1 p-4 space-y-3">
+<div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 p-4 active:scale-[0.98] transition-transform">
+<div class="flex items-start gap-3">
+<div class="size-12 rounded-lg bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1">picture_as_pdf</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<h3 class="font-semibold text-sm text-slate-900 dark:text-white truncate">Prescription_AliceSmith_Oct24.pdf</h3>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Dr. Alice Smith • 2.4 MB</p>
+<div class="mt-3 pt-3 border-t border-slate-50 dark:border-slate-800 flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="text-[8px] font-bold text-primary uppercase tracking-widest">Secure Blockchain Hash</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400 text-xl">share</span>
+<span class="material-symbols-outlined text-slate-400 text-xl">download</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 p-4 active:scale-[0.98] transition-transform">
+<div class="flex items-start gap-3">
+<div class="size-12 rounded-lg bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1">picture_as_pdf</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<h3 class="font-semibold text-sm text-slate-900 dark:text-white truncate">Prescription_AliceSmith_Sep24.pdf</h3>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Dr. Alice Smith • 1.8 MB</p>
+<div class="mt-3 pt-3 border-t border-slate-50 dark:border-slate-800 flex items-center justify-between opacity-70">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-primary">verified_user</span>
+<span class="text-[8px] font-bold text-primary uppercase tracking-widest">Secure Blockchain Hash</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400 text-xl">share</span>
+<span class="material-symbols-outlined text-slate-400 text-xl">download</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 p-4 active:scale-[0.98] transition-transform">
+<div class="flex items-start gap-3">
+<div class="size-12 rounded-lg bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1">description</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<h3 class="font-semibold text-sm text-slate-900 dark:text-white truncate">Prescription_RobertChen_Aug24.pdf</h3>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Dr. Robert Chen • 3.1 MB</p>
+<div class="mt-3 pt-3 border-t border-slate-50 dark:border-slate-800 flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-primary">verified_user</span>
+<span class="text-[8px] font-bold text-primary uppercase tracking-widest">Secure Blockchain Hash</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400 text-xl">share</span>
+<span class="material-symbols-outlined text-slate-400 text-xl">download</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-center justify-center pt-8 pb-4 opacity-50 px-8">
+<span class="material-symbols-outlined text-slate-400 text-2xl mb-2">lock_outline</span>
+<p class="text-[10px] text-center text-slate-500 leading-relaxed uppercase tracking-wider font-semibold">
+                    Encrypted Ledger Records<br/>End-to-end Blockchain Verified
+                </p>
+</div>
+</main>
+</div>
+
+</body></html>

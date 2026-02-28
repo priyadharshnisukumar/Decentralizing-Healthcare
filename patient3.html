@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Patient Revoke Access List</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "danger": "#ef4444",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .ios-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden pb-24">
+<header class="sticky top-0 z-50 bg-white/80 dark:bg-background-dark/80 ios-blur border-b border-slate-200 dark:border-slate-800 px-4 py-3">
+<div class="flex items-center gap-3">
+<div>
+<h1 class="text-lg font-bold tracking-tight text-slate-900 dark:text-white leading-tight">Revoke Access</h1>
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Access Control</p>
+</div>
+</div>
+</header>
+<main class="flex-1 p-4 space-y-4">
+<div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800/50 p-4 rounded-xl flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5">info</span>
+<p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    The following healthcare providers currently have active permissions to view your medical records. You can revoke access at any time.
+                </p>
+</div>
+<div class="space-y-4">
+<article class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 p-4 overflow-hidden">
+<div class="flex items-center gap-4 mb-4">
+<div class="size-12 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400 overflow-hidden shrink-0">
+<span class="material-symbols-outlined text-3xl">account_circle</span>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-bold text-base truncate">Dr. Alice Smith</h3>
+<p class="text-xs text-slate-500 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+                                City General Hospital
+                            </p>
+<p class="text-[10px] font-semibold text-primary mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">check_circle</span>
+                                Granted: Oct 12, 2023
+                            </p>
+</div>
+</div>
+<button class="w-full py-2.5 rounded-lg border border-danger/30 text-danger font-bold text-sm hover:bg-danger/5 active:bg-danger/10 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">person_remove</span>
+                        Revoke Access
+                    </button>
+</article>
+<article class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 p-4 overflow-hidden">
+<div class="flex items-center gap-4 mb-4">
+<div class="size-12 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400 overflow-hidden shrink-0">
+<span class="material-symbols-outlined text-3xl">account_circle</span>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-bold text-base truncate">Dr. Robert Chen</h3>
+<p class="text-xs text-slate-500 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+                                North Medical Center
+                            </p>
+<p class="text-[10px] font-semibold text-primary mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">check_circle</span>
+                                Granted: Aug 05, 2023
+                            </p>
+</div>
+</div>
+<button class="w-full py-2.5 rounded-lg border border-danger/30 text-danger font-bold text-sm hover:bg-danger/5 active:bg-danger/10 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">person_remove</span>
+                        Revoke Access
+                    </button>
+</article>
+<article class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 p-4 overflow-hidden">
+<div class="flex items-center gap-4 mb-4">
+<div class="size-12 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400 overflow-hidden shrink-0">
+<span class="material-symbols-outlined text-3xl">account_circle</span>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-bold text-base truncate">Dr. Sarah Johnson</h3>
+<p class="text-xs text-slate-500 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+                                West Wellness Clinic
+                            </p>
+<p class="text-[10px] font-semibold text-primary mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">check_circle</span>
+                                Granted: Jan 20, 2024
+                            </p>
+</div>
+</div>
+<button class="w-full py-2.5 rounded-lg border border-danger/30 text-danger font-bold text-sm hover:bg-danger/5 active:bg-danger/10 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">person_remove</span>
+                        Revoke Access
+                    </button>
+</article>
+</div>
+<p class="text-center text-xs text-slate-500 dark:text-slate-400 pt-4">
+                Revoking access will immediately prevent the provider from viewing any future updates to your records.
+            </p>
+</main>
+</div>
+
+</body></html>

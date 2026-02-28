@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>All Medical Records</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .ios-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden pb-24">
+<header class="sticky top-0 z-50 bg-white/80 dark:bg-background-dark/80 ios-blur border-b border-slate-200 dark:border-slate-800 px-4 py-4">
+<div class="flex items-center gap-3">
+<div>
+<h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">All Medical Records</h1>
+<p class="text-[10px] font-bold text-primary uppercase tracking-widest">Blockchain Verified</p>
+</div>
+</div>
+</header>
+<div class="p-4">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full bg-white dark:bg-slate-900 border-none rounded-xl py-3 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary shadow-sm dark:text-slate-200 placeholder:text-slate-400" placeholder="Search by name or date..." type="text"/>
+</div>
+</div>
+<main class="flex-1 px-4 space-y-3">
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 p-4 flex items-center justify-between group active:bg-slate-50 transition-colors shadow-sm">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-xl bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">bloodtype</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="font-bold text-slate-900 dark:text-white text-sm">Blood Test Results</h3>
+<span class="bg-primary/10 text-primary text-[8px] font-bold px-1.5 py-0.5 rounded uppercase">Secure</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Oct 24, 2023 • 1.2 MB</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300 dark:text-slate-600">chevron_right</span>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 p-4 flex items-center justify-between group active:bg-slate-50 transition-colors shadow-sm">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-xl bg-purple-50 dark:bg-purple-900/20 flex items-center justify-center text-purple-600">
+<span class="material-symbols-outlined text-2xl">radiology</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="font-bold text-slate-900 dark:text-white text-sm">MRI Scan - Lumbar Spine</h3>
+<span class="bg-primary/10 text-primary text-[8px] font-bold px-1.5 py-0.5 rounded uppercase">Secure</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Sep 12, 2023 • 24.5 MB</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300 dark:text-slate-600">chevron_right</span>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 p-4 flex items-center justify-between group active:bg-slate-50 transition-colors shadow-sm">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-xl bg-red-50 dark:bg-red-900/20 flex items-center justify-center text-red-600">
+<span class="material-symbols-outlined text-2xl">ecg</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="font-bold text-slate-900 dark:text-white text-sm">Cardiology Report</h3>
+<span class="bg-primary/10 text-primary text-[8px] font-bold px-1.5 py-0.5 rounded uppercase">Secure</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Aug 28, 2023 • 0.9 MB</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300 dark:text-slate-600">chevron_right</span>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 p-4 flex items-center justify-between group active:bg-slate-50 transition-colors shadow-sm">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-xl bg-green-50 dark:bg-green-900/20 flex items-center justify-center text-green-600">
+<span class="material-symbols-outlined text-2xl">vaccines</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="font-bold text-slate-900 dark:text-white text-sm">Vaccination Record</h3>
+<span class="bg-primary/10 text-primary text-[8px] font-bold px-1.5 py-0.5 rounded uppercase">Secure</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Jul 15, 2023 • 0.4 MB</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300 dark:text-slate-600">chevron_right</span>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 p-4 flex items-center justify-between group active:bg-slate-50 transition-colors shadow-sm">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-xl bg-orange-50 dark:bg-orange-900/20 flex items-center justify-center text-orange-600">
+<span class="material-symbols-outlined text-2xl">dentistry</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="font-bold text-slate-900 dark:text-white text-sm">Dental Checkup</h3>
+<span class="bg-primary/10 text-primary text-[8px] font-bold px-1.5 py-0.5 rounded uppercase">Secure</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">May 02, 2023 • 1.1 MB</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300 dark:text-slate-600">chevron_right</span>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 p-4 flex items-center justify-between group active:bg-slate-50 transition-colors shadow-sm">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-xl bg-slate-50 dark:bg-slate-800 flex items-center justify-center text-slate-600">
+<span class="material-symbols-outlined text-2xl">description</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="font-bold text-slate-900 dark:text-white text-sm">General Health Summary</h3>
+<span class="bg-primary/10 text-primary text-[8px] font-bold px-1.5 py-0.5 rounded uppercase">Secure</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Jan 10, 2023 • 2.5 MB</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300 dark:text-slate-600">chevron_right</span>
+</div>
+</main>
+</body></html>

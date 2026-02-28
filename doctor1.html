@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Doctor Dashboard Home</title>
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        primary: "#137fec",
+        "background-light": "#f6f7f8",
+        "background-dark": "#101922",
+      },
+      fontFamily: {
+        display: ["Inter", "sans-serif"]
+      }
+    }
+  }
+}
+</script>
+
+<style>
+body {
+  font-family: 'Inter', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+.ios-blur {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+</style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen font-display">
+
+<!-- HEADER -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 ios-blur border-b border-slate-200 dark:border-slate-800 px-4 py-4">
+  <div class="max-w-md mx-auto flex justify-between items-center">
+    <div>
+      <h1 class="text-2xl font-bold tracking-tight">Doctor Dashboard</h1>
+      <p class="text-sm text-slate-500 dark:text-slate-400">Request patient access</p>
+    </div>
+    <a href="login.html" class="text-primary font-semibold text-base active:opacity-60">
+      Logout
+    </a>
+  </div>
+</header>
+
+<main class="max-w-md mx-auto p-4 pb-32 space-y-6">
+
+<!-- REQUEST ACCESS SECTION -->
+<section class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-5">
+  <div class="flex items-center gap-3 mb-4">
+    <div class="bg-primary/10 p-2 rounded-lg">
+      <span class="material-symbols-outlined text-primary">person_search</span>
+    </div>
+    <h2 class="text-lg font-bold">Request Patient Access</h2>
+  </div>
+
+  <div class="space-y-4">
+    <input class="w-full bg-slate-50 dark:bg-slate-950 border rounded-lg py-3 px-4 focus:ring-2 focus:ring-primary outline-none"
+           placeholder="e.g. PX-2049-BC" type="text"/>
+
+    <button onclick="requestAccess()"
+      class="w-full bg-primary text-white font-bold py-3.5 rounded-lg shadow-md shadow-primary/20 active:scale-[0.98] transition-transform">
+      Request Access
+    </button>
+  </div>
+</section>
+
+<!-- RECENT PATIENTS -->
+<section class="space-y-3">
+  <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+    Recent Patients
+  </h2>
+<a href="doctor2.html"> <button class="text-primary text-xs font-semibold">View All</button> </a> </div>
+  <div class="space-y-2">
+
+    <!-- PATIENT CARD (Clickable) -->
+    <a href="doctor3.html" class="block">
+      <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 flex items-center justify-between hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer">
+
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+            <span class="material-symbols-outlined">person</span>
+          </div>
+          <div>
+            <p class="font-semibold text-sm">Sarah Johnson</p>
+            <p class="text-xs text-slate-500">ID: PX-8821-SJ</p>
+          </div>
+        </div>
+
+        <span class="material-symbols-outlined text-slate-400">chevron_right</span>
+
+      </div>
+    </a>
+
+  </div>
+</section>
+
+</main>
+<nav class="fixed bottom-0 left-0 right-0 z-[100] bg-white/90 dark:bg-slate-950/90 ios-blur border-t border-slate-200 dark:border-slate-800 pb-8 pt-2 px-6"> <div class="max-w-md mx-auto flex justify-between items-center"> <a class="flex flex-col items-center gap-1 text-primary" href="doctor1.html"> <span class="material-symbols-outlined">home</span> <span class="text-[10px] font-bold">Home</span> </a> <a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-600" href="doctor2.html"> <span class="material-symbols-outlined">groups</span> <span class="text-[10px] font-medium">Patients</span> </a> </div> </nav>
+
+<!-- SUCCESS MESSAGE -->
+<div id="successMessage"
+     class="hidden fixed inset-0 flex items-start justify-end p-6 pointer-events-none z-[9999]">
+  <div class="bg-green-500 text-white px-6 py-3 rounded-xl shadow-2xl">
+    Request Sent Successfully!
+  </div>
+</div>
+
+<script>
+function requestAccess() {
+  var message = document.getElementById("successMessage");
+  message.classList.remove("hidden");
+  setTimeout(function() {
+    message.classList.add("hidden");
+  }, 3000);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Patient Dashboard Overview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .ios-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased">
+<!-- Main Container (Mobile Viewport) -->
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden pb-24">
+<!-- Header Section -->
+<header class="sticky top-0 z-50 bg-white/80 dark:bg-background-dark/80 ios-blur border-b border-slate-200 dark:border-slate-800 px-4 py-4">
+<div class="flex items-center justify-between">
+<div>
+<h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Patient Dashboard</h1>
+<p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">Manage your health records and permissions</p>
+</div>
+<button onclick="logout()" type="button" class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-primary font-semibold text-sm transition-colors active:bg-slate-200">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+Logout
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 p-4 space-y-6">
+<!-- Card 1: My Medical Records -->
+<section class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
+<div class="p-4 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center">
+<h2 class="font-bold text-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">folder_shared</span>
+                        My Medical Records
+                    </h2>
+<span class="bg-primary/10 text-primary text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Secure</span>
+</div>
+<div class="divide-y divide-slate-50 dark:divide-slate-800">
+<!-- Record Item -->
+<div class="flex items-center justify-between p-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<div class="flex items-center gap-4">
+<div class="size-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">bloodtype</span>
+</div>
+<div>
+<p class="font-semibold text-sm">Blood Test Report</p>
+<p class="text-xs text-slate-500">Oct 24, 2023 • 1.2 MB</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-lg">chevron_right</span>
+</div>
+<!-- Record Item -->
+<div class="flex items-center justify-between p-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<div class="flex items-center gap-4">
+<div class="size-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">radiology</span>
+</div>
+<div>
+<p class="font-semibold text-sm">X-Ray Scan</p>
+<p class="text-xs text-slate-500">Sep 12, 2023 • 4.5 MB</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-lg">chevron_right</span>
+</div>
+<!-- Record Item -->
+<div class="flex items-center justify-between p-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<div class="flex items-center gap-4">
+<div class="size-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">history_edu</span>
+</div>
+<div>
+<p class="font-semibold text-sm">Prescription History</p>
+<p class="text-xs text-slate-500">Aug 05, 2023 • 0.8 MB</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-lg">chevron_right</span>
+</div>
+</div>
+<a href="patient4.html">
+<button class="w-full py-3 text-sm font-semibold text-primary border-t border-slate-50 dark:border-slate-800 active:bg-slate-50">
+                    View All Records
+</button>
+</a>
+</section>
+<!-- Card 2: Access Control -->
+<section class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 p-5">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary">admin_panel_settings</span>
+<h2 class="font-bold text-lg">Access Control</h2>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400 mb-6">Manage who can view your decentralized healthcare data in real-time.</p>
+<a href="patient2.html">
+<div class="grid grid-cols-2 gap-3">
+<button class="flex flex-col items-center justify-center gap-2 py-4 bg-primary text-white rounded-lg font-bold shadow-md shadow-primary/20 active:scale-95 transition-transform">
+<span class="material-symbols-outlined">person_add</span>
+<span class="text-sm">Grant Access</span>
+</button>
+</a>
+<a href="patient3.html">
+<button class="flex flex-col items-center justify-center gap-2 py-4 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-lg font-bold active:scale-95 transition-transform">
+<span class="material-symbols-outlined">person_remove</span>
+<span class="text-sm">Revoke Access</span>
+</button>
+</a>
+</div>
+</section>
+<!-- Card 3: Prescriptions -->
+<section class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 p-5">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">prescriptions</span>
+<h2 class="font-bold text-lg">Prescriptions</h2>
+</div>
+</div>
+<div class="relative w-full h-32 rounded-lg bg-slate-100 dark:bg-slate-800 overflow-hidden mb-4">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/20 to-transparent flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-primary/40">medication</span>
+</div>
+</div>
+<a href="patient5.html">
+<button class="w-full flex items-center justify-center gap-2 py-3 bg-primary/10 hover:bg-primary/20 text-primary rounded-lg font-bold transition-colors">
+                    View Prescriptions
+                    <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</a>
+</section>
+</main>
+<script>
+function logout() {
+    window.location.href = "login.html";
+}
+</script>
+</body></html>

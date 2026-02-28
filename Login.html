@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Healthcare Login Portal | Blockchain Decentralized</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f0f4f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .ios-shadow {
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05), 0 2px 10px -1px rgba(0, 0, 0, 0.03);
+        }
+        .role-selector input:checked + label {
+            @apply bg-white dark:bg-slate-700 text-primary shadow-sm;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-display">
+<div class="h-10 w-full"></div>
+<main class="flex-1 flex flex-col px-6 max-w-md mx-auto w-full justify-center pb-12">
+<div class="mb-8 flex flex-col items-center text-center">
+<div class="w-20 h-20 bg-primary/10 rounded-2xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary text-5xl">shield_with_heart</span>
+</div>
+<h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+                Login Portal
+            </h1>
+<p class="mt-2 text-slate-500 dark:text-slate-400 text-sm">
+                Secure Blockchain-Based Data Access
+            </p>
+</div>
+<div class="bg-white dark:bg-slate-800/80 p-6 rounded-[2rem] ios-shadow border border-slate-100 dark:border-slate-700/50 space-y-6">
+<div class="flex flex-col gap-2">
+<label class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 ml-1">Access Role</label>
+<div class="flex p-1 bg-slate-100 dark:bg-slate-900 rounded-xl role-selector">
+<div class="flex-1">
+<input checked="" class="hidden" id="role-patient" name="role" type="radio" value="patient"/>
+<label class="flex items-center justify-center h-10 rounded-lg text-sm font-semibold text-slate-500 cursor-pointer transition-all" for="role-patient">
+                            Patient
+                        </label>
+</div>
+<div class="flex-1">
+<input class="hidden" id="role-doctor" name="role" type="radio" value="doctor"/>
+<label class="flex items-center justify-center h-10 rounded-lg text-sm font-semibold text-slate-500 cursor-pointer transition-all" for="role-doctor">
+                            Doctor
+                        </label>
+</div>
+<div class="flex-1">
+<input class="hidden" id="role-pharmacy" name="role" type="radio" value="pharmacy"/>
+<label class="flex items-center justify-center h-10 rounded-lg text-sm font-semibold text-slate-500 cursor-pointer transition-all" for="role-pharmacy">
+                            Pharmacy
+                        </label>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300 ml-1">Email Address</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl">mail</span>
+<input class="w-full h-12 pl-12 pr-4 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-base" placeholder="name@healthcare.com" type="email" required/>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center ml-1">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Password</label>
+<a class="text-xs font-medium text-primary hover:underline" href="#">Forgot?</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl">lock</span>
+<input class="w-full h-12 pl-12 pr-12 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-base" placeholder="••••••••" type="password" required/>
+</div>
+</div>
+<div class="pt-2 space-y-4">
+<button onclick="login()" type="button" class="w-full h-14 bg-primary text-white font-bold rounded-2xl ios-shadow active:scale-[0.98] transition-transform flex items-center justify-center gap-2 text-lg">
+    Login
+</button>
+<div class="flex flex-col items-center gap-1">
+<p class="text-sm text-slate-500 dark:text-slate-400">New User?</p>
+<button class="text-primary font-bold text-base hover:opacity-80 transition-opacity">
+                        Register Account
+                    </button>
+</div>
+</div>
+</div>
+<div class="mt-12 flex items-center justify-center gap-2 bg-primary/5 dark:bg-primary/10 py-2.5 px-5 rounded-full self-center border border-primary/10">
+<span class="material-symbols-outlined text-primary text-lg">verified_user</span>
+<span class="text-[11px] font-bold uppercase tracking-widest text-primary">Secured by Blockchain</span>
+</div>
+</main>
+<div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden opacity-20 dark:opacity-10">
+<div class="absolute -top-24 -right-24 w-96 h-96 bg-primary rounded-full blur-[120px]"></div>
+<div class="absolute -bottom-24 -left-24 w-96 h-96 bg-primary/40 rounded-full blur-[120px]"></div>
+</div>
+<script>
+function login() {
+
+    var selectedRole = document.querySelector('input[name="role"]:checked');
+
+    if (!selectedRole) {
+        alert("Please select a role");
+        return;
+    }
+
+    var role = selectedRole.value;
+
+    if (role === "patient") {
+        window.location.href = "patient1.html";
+    } 
+    else if (role === "doctor") {
+        window.location.href = "doctor1.html";
+    } 
+    else if (role === "pharmacy") {
+        window.location.href = "pharmacy1.html";
+    }
+}
+</script>
+</body></html>
