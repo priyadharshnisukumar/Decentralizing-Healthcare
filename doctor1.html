@@ -69,11 +69,8 @@ body {
   <div class="space-y-4">
     <input class="w-full bg-slate-50 dark:bg-slate-950 border rounded-lg py-3 px-4 focus:ring-2 focus:ring-primary outline-none"
            placeholder="e.g. PX-2049-BC" type="text"/>
-
-    <button onclick="requestAccess()"
-      class="w-full bg-primary text-white font-bold py-3.5 rounded-lg shadow-md shadow-primary/20 active:scale-[0.98] transition-transform">
-      Request Access
-    </button>
+           <button onclick="requestAccess()" class="w-full bg-primary text-white font-bold py-3.5 rounded-lg shadow-md shadow-primary/20 active:scale-[0.98] transition-transform"> Request Access </button>
+           
   </div>
 </section>
 
@@ -117,7 +114,12 @@ body {
     Request Sent Successfully!
   </div>
 </div>
-
+<div id="successMessage">
+           class="hidden fixed top-6 right-6 z-[9999]">
+        <div class="bg-green-500 text-white px-6 py-3 rounded-xl shadow-2xl">
+          Request Sent Successfully!
+        </div>
+      </div>
 <script>
 function requestAccess() {
   var message = document.getElementById("successMessage");
