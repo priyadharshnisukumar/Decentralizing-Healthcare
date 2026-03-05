@@ -115,7 +115,7 @@ Logout
 <span class="material-symbols-outlined text-slate-400 text-lg">chevron_right</span>
 </div>
 </div>
-<a href="patient4.html">
+<a href="{{ url_for('patient_records') }}">
 <button class="w-full py-3 text-sm font-semibold text-primary border-t border-slate-50 dark:border-slate-800 active:bg-slate-50">
                     View All Records
 </button>
@@ -128,14 +128,14 @@ Logout
 <h2 class="font-bold text-lg">Access Control</h2>
 </div>
 <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">Manage who can view your decentralized healthcare data in real-time.</p>
-<a href="patient2.html">
+<a href="{{ url_for('patient_grant') }}">
 <div class="grid grid-cols-2 gap-3">
 <button class="flex flex-col items-center justify-center gap-2 py-4 bg-primary text-white rounded-lg font-bold shadow-md shadow-primary/20 active:scale-95 transition-transform">
 <span class="material-symbols-outlined">person_add</span>
 <span class="text-sm">Grant Access</span>
 </button>
 </a>
-<a href="patient3.html">
+<a href="{{ url_for('patient_revoke') }}">
 <button class="flex flex-col items-center justify-center gap-2 py-4 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-lg font-bold active:scale-95 transition-transform">
 <span class="material-symbols-outlined">person_remove</span>
 <span class="text-sm">Revoke Access</span>
@@ -156,7 +156,7 @@ Logout
 <span class="material-symbols-outlined text-4xl text-primary/40">medication</span>
 </div>
 </div>
-<a href="patient5.html">
+<a href="{{ url_for('patient_prescriptions') }}">
 <button class="w-full flex items-center justify-center gap-2 py-3 bg-primary/10 hover:bg-primary/20 text-primary rounded-lg font-bold transition-colors">
                     View Prescriptions
                     <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
@@ -166,7 +166,7 @@ Logout
 </main>
 <script>
 function logout() {
-    window.location.href = "login.html";
+    window.location.href = "{{ url_for('login') }}";
 }
 </script>
 </body></html>

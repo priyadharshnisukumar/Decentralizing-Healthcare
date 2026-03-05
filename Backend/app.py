@@ -144,7 +144,7 @@ def login():
 # -----------------------------
 @app.route('/patient')
 def patient_dashboard():
-    return render_template('patient1.html')
+    return render_template('Patient1.html')
 
 
 @app.route('/doctor')
@@ -157,6 +157,29 @@ def pharmacy_dashboard():
     return render_template('pharmacy1.html')
 
 
+
+# -----------------------------
+# Patient Sub Pages
+# -----------------------------
+
+@app.route('/patient/grant')
+def patient_grant():
+    return render_template('patient2.html')
+
+
+@app.route('/patient/revoke')
+def patient_revoke():
+    return render_template('patient3.html')
+
+
+@app.route('/patient/records')
+def patient_records():
+    return render_template('patient4.html')
+
+
+@app.route('/patient/prescriptions')
+def patient_prescriptions():
+    return render_template('patient5.html')
 # -----------------------------
 # Run App
 # -----------------------------
