@@ -61,6 +61,7 @@
                 Secure Blockchain-Based Data Access
             </p>
 </div>
+<form method="POST" action="/login">
 <div class="bg-white dark:bg-slate-800/80 p-6 rounded-[2rem] ios-shadow border border-slate-100 dark:border-slate-700/50 space-y-6">
 <div class="flex flex-col gap-2">
 <label class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 ml-1">Access Role</label>
@@ -89,7 +90,7 @@
 <label class="text-sm font-semibold text-slate-700 dark:text-slate-300 ml-1">Email Address</label>
 <div class="relative">
 <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl">mail</span>
-<input class="w-full h-12 pl-12 pr-4 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-base" placeholder="name@healthcare.com" type="email" required/>
+<input class="w-full h-12 pl-12 pr-4 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-base" placeholder="name@healthcare.com" type="email" name="email"/>
 </div>
 </div>
 <div class="flex flex-col gap-2">
@@ -99,13 +100,14 @@
 </div>
 <div class="relative">
 <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl">lock</span>
-<input class="w-full h-12 pl-12 pr-12 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-base" placeholder="••••••••" type="password" required/>
+<input class="w-full h-12 pl-12 pr-12 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-base" placeholder="••••••••" type="password" name="password"/>
 </div>
 </div>
 <div class="pt-2 space-y-4">
-<button onclick="login()" type="button" class="w-full h-14 bg-primary text-white font-bold rounded-2xl ios-shadow active:scale-[0.98] transition-transform flex items-center justify-center gap-2 text-lg">
+<button  type="submit" class="w-full h-14 bg-primary text-white font-bold rounded-2xl ios-shadow active:scale-[0.98] transition-transform flex items-center justify-center gap-2 text-lg">
     Login
 </button>
+</form>
 <div class="flex flex-col items-center gap-1">
 <p class="text-sm text-slate-500 dark:text-slate-400">New User?</p>
 <a href="register.html">

@@ -1,74 +1,42 @@
-from flask import Flask, request, send_file
+from flask import Flask, render_template, request, redirect, url_for
 import sqlite3
-import os
-from werkzeug.security import generate_password_hash, check_password_hash
-from werkzeug.utils import secure_filename
 
-app = Flask(__name__)   
+app = Flask(__name__)
 
-# ---------------------------
-# CONFIG
-# ---------------------------
-
-UPLOAD_FOLDER = "uploads"
-app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
-
-if not os.path.exists(UPLOAD_FOLDER):
-    os.makedirs(UPLOAD_FOLDER)
-
-DATABASE = "database.db"
+DATABASE = 'healthcare.db'
 
 
-# ---------------------------
-# DATABASE INIT
-# ---------------------------
-
-def init_db():
+def create_tables():
     conn = sqlite3.connect(DATABASE)
     cursor = conn.cursor()
 
-    # Users table
-    cursor.execute("""
-        CREATE TABLE IF NOT EXISTS users (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            name TEXT NOT NULL,
-            email TEXT UNIQUE NOT NULL,
-            password TEXT NOT NULL,
-            role TEXT NOT NULL
-        )
-    """)
-
-    # Patients table
+    # Patients Table
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS patients (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            user_id INTEGER,
-            age INTEGER,
-            blood_group TEXT,
-            FOREIGN KEY (user_id) REFERENCES users(id)
+            name TEXT NOT NULL,
+            email TEXT UNIQUE NOT NULL,
+            password TEXT NOT NULL
         )
     """)
 
-    # Doctors table
+    # Doctors Table
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS doctors (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            user_id INTEGER,
-            specialization TEXT,
-            hospital TEXT,
-            FOREIGN KEY (user_id) REFERENCES users(id)
+            name TEXT NOT NULL,
+            email TEXT UNIQUE NOT NULL,
+            password TEXT NOT NULL
         )
     """)
 
-    # Medical Records table (IMPORTANT)
+    # Pharmacy Table
     cursor.execute("""
-        CREATE TABLE IF NOT EXISTS medical_records (
+        CREATE TABLE IF NOT EXISTS pharmacies (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            patient_id INTEGER,
-            doctor_id INTEGER,
-            document_path TEXT,
-            FOREIGN KEY (patient_id) REFERENCES patients(id),
-            FOREIGN KEY (doctor_id) REFERENCES doctors(id)
+            name TEXT NOT NULL,
+            email TEXT UNIQUE NOT NULL,
+            password TEXT NOT NULL
         )
     """)
 
@@ -76,164 +44,84 @@ def init_db():
     conn.close()
 
 
-init_db()
+create_tables()
+@app.route('/register', methods=['GET', 'POST'])
+def register():
+    if request.method == 'POST':
 
+        role = request.form['role']
+        name = request.form['name']
+        email = request.form['email']
+        password = request.form['password']
 
-# ---------------------------
-# PATIENT SIGNUP
-# ---------------------------
+        conn = sqlite3.connect(DATABASE)
+        cursor = conn.cursor()
 
-@app.route("/signup/patient", methods=["POST"])
-def signup_patient():
+        if role == "patient":
+            cursor.execute("INSERT INTO patients (name, email, password) VALUES (?, ?, ?)",
+                           (name, email, password))
 
-    name = request.form["name"]
-    email = request.form["email"]
-    password = generate_password_hash(request.form["password"])
-    age = request.form.get("age")
-    blood_group = request.form.get("blood_group")
+        elif role == "doctor":
+            cursor.execute("INSERT INTO doctors (name, email, password) VALUES (?, ?, ?)",
+                           (name, email, password))
 
-    conn = sqlite3.connect(DATABASE)
-    cursor = conn.cursor()
+        elif role == "pharmacy":
+            cursor.execute("INSERT INTO pharmacies (name, email, password) VALUES (?, ?, ?)",
+                           (name, email, password))
 
-    cursor.execute(
-        "INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)",
-        (name, email, password, "patient")
-    )
+        conn.commit()
+        conn.close()
 
-    user_id = cursor.lastrowid
+        return redirect(url_for('login'))
 
-    cursor.execute(
-        "INSERT INTO patients (user_id, age, blood_group) VALUES (?, ?, ?)",
-        (user_id, age, blood_group)
-    )
-
-    conn.commit()
-    conn.close()
-
-    return {"message": "Patient registered successfully"}
-
-
-# ---------------------------
-# DOCTOR SIGNUP
-# ---------------------------
-
-@app.route("/signup/doctor", methods=["POST"])
-def signup_doctor():
-
-    name = request.form["name"]
-    email = request.form["email"]
-    password = generate_password_hash(request.form["password"])
-    specialization = request.form.get("specialization")
-    hospital = request.form.get("hospital")
-
-    conn = sqlite3.connect(DATABASE)
-    cursor = conn.cursor()
-
-    cursor.execute(
-        "INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)",
-        (name, email, password, "doctor")
-    )
-
-    user_id = cursor.lastrowid
-
-    cursor.execute(
-        "INSERT INTO doctors (user_id, specialization, hospital) VALUES (?, ?, ?)",
-        (user_id, specialization, hospital)
-    )
-
-    conn.commit()
-    conn.close()
-
-    return {"message": "Doctor registered successfully"}
-
-
-# ---------------------------
-# LOGIN
-# ---------------------------
-
-@app.route("/login", methods=["POST"])
+    return render_template('register.html')
+@app.route('/login', methods=['GET', 'POST'])
 def login():
+    if request.method == 'POST':
 
-    email = request.form["email"]
-    password = request.form["password"]
+        role = request.form['role']
+        email = request.form['email']
+        password = request.form['password']
 
-    conn = sqlite3.connect(DATABASE)
-    cursor = conn.cursor()
+        conn = sqlite3.connect(DATABASE)
+        cursor = conn.cursor()
 
-    cursor.execute(
-        "SELECT id, password, role FROM users WHERE email = ?",
-        (email,)
-    )
+        if role == "patient":
+            cursor.execute("SELECT * FROM patients WHERE email=? AND password=?",
+                           (email, password))
+            user = cursor.fetchone()
+            if user:
+                return redirect(url_for('patient_dashboard'))
 
-    user = cursor.fetchone()
-    conn.close()
+        elif role == "doctor":
+            cursor.execute("SELECT * FROM doctors WHERE email=? AND password=?",
+                           (email, password))
+            user = cursor.fetchone()
+            if user:
+                return redirect(url_for('doctor_dashboard'))
 
-    if user and check_password_hash(user[1], password):
-        return {
-            "message": "Login successful",
-            "user_id": user[0],
-            "role": user[2]
-        }
-    else:
-        return {"message": "Invalid credentials"}, 401
+        elif role == "pharmacy":
+            cursor.execute("SELECT * FROM pharmacies WHERE email=? AND password=?",
+                           (email, password))
+            user = cursor.fetchone()
+            if user:
+                return redirect(url_for('pharmacy_dashboard'))
 
+        conn.close()
 
-# ---------------------------
-# DOCTOR UPLOAD DOCUMENT
-# ---------------------------
-
-@app.route("/upload_record", methods=["POST"])
-def upload_record():
-
-    patient_id = request.form["patient_id"]
-    doctor_id = request.form["doctor_id"]
-    document = request.files["document"]
-
-    filename = secure_filename(document.filename)
-    filepath = os.path.join(app.config["UPLOAD_FOLDER"], filename)
-    document.save(filepath)
-
-    conn = sqlite3.connect(DATABASE)
-    cursor = conn.cursor()
-
-    cursor.execute(
-        "INSERT INTO medical_records (patient_id, doctor_id, document_path) VALUES (?, ?, ?)",
-        (patient_id, doctor_id, filepath)
-    )
-
-    conn.commit()
-    conn.close()
-
-    return {"message": "Medical record uploaded successfully"}
+    return render_template('login.html')
+@app.route('/patient')
+def patient_dashboard():
+    return render_template('patient1.html')
 
 
-# ---------------------------
-# PATIENT VIEW DOCUMENT
-# ---------------------------
-
-@app.route("/view_record/<int:record_id>", methods=["GET"])
-def view_record(record_id):
-
-    conn = sqlite3.connect(DATABASE)
-    cursor = conn.cursor()
-
-    cursor.execute(
-        "SELECT document_path FROM medical_records WHERE id = ?",
-        (record_id,)
-    )
-
-    record = cursor.fetchone()
-    conn.close()
-
-    if record:
-        return send_file(record[0])
-    else:
-        return {"message": "Record not found"}, 404
+@app.route('/doctor')
+def doctor_dashboard():
+    return render_template('doctor1.html')
 
 
-# ---------------------------
-# RUN APP
-# ---------------------------
-
-if __name__ == "__main__":
+@app.route('/pharmacy')
+def pharmacy_dashboard():
+    return render_template('pharmacy1.html')
+if __name__ == '__main__':
     app.run(debug=True)

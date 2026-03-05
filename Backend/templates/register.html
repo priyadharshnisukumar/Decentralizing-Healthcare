@@ -67,24 +67,25 @@
                 Join the Decentralized Healthcare Network
             </p>
 </div>
+<form method="POST" action="/register">
 <div class="bg-white dark:bg-slate-800/50 p-7 rounded-[2.5rem] ios-shadow border border-slate-100 dark:border-slate-700/50 space-y-6">
 <div class="flex flex-col gap-2.5">
 <label class="text-[11px] font-bold uppercase tracking-[0.1em] text-slate-400 dark:text-slate-500 ml-1">Select Your Role</label>
 <div class="flex p-1.5 bg-slate-100 dark:bg-slate-900 rounded-2xl role-selector">
 <div class="flex-1">
-<input checked="" class="hidden" id="role-patient" name="role" type="radio"/>
+<input checked="" class="hidden" id="role-patient" name="role" type="radio" value="Patient"/>
 <label class="flex items-center justify-center h-11 rounded-xl text-sm font-bold text-slate-500 cursor-pointer transition-all" for="role-patient">
                             Patient
                         </label>
 </div>
 <div class="flex-1">
-<input class="hidden" id="role-doctor" name="role" type="radio"/>
+<input class="hidden" id="role-doctor" name="role" type="radio" value="doctor"/>
 <label class="flex items-center justify-center h-11 rounded-xl text-sm font-bold text-slate-500 cursor-pointer transition-all" for="role-doctor">
                             Doctor
                         </label>
 </div>
 <div class="flex-1">
-<input class="hidden" id="role-pharmacy" name="role" type="radio"/>
+<input class="hidden" id="role-pharmacy" name="role" type="radio" value="pharmacy"/>
 <label class="flex items-center justify-center h-11 rounded-xl text-sm font-bold text-slate-500 cursor-pointer transition-all" for="role-pharmacy">
                             Pharmacy
                         </label>
@@ -96,36 +97,34 @@
 <label class="text-sm font-semibold text-slate-700 dark:text-slate-300 ml-1">Full Name</label>
 <div class="relative ios-input-focus rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 transition-all">
 <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl">person</span>
-<input class="w-full h-14 pl-12 pr-4 bg-transparent border-none focus:ring-0 outline-none text-base" placeholder="John Doe" type="text"/>
+<input class="w-full h-14 pl-12 pr-4 bg-transparent border-none focus:ring-0 outline-none text-base" placeholder="John Doe" type="text" name="name"/>
 </div>
 </div>
 <div class="flex flex-col gap-2">
 <label class="text-sm font-semibold text-slate-700 dark:text-slate-300 ml-1">Email Address</label>
 <div class="relative ios-input-focus rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 transition-all">
 <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl">mail</span>
-<input class="w-full h-14 pl-12 pr-4 bg-transparent border-none focus:ring-0 outline-none text-base" placeholder="name@healthcare.com" type="email"/>
+<input class="w-full h-14 pl-12 pr-4 bg-transparent border-none focus:ring-0 outline-none text-base" placeholder="name@healthcare.com" type="email" name="email"/>
 </div>
 </div>
 <div class="flex flex-col gap-2">
 <label class="text-sm font-semibold text-slate-700 dark:text-slate-300 ml-1">Password</label>
 <div class="relative ios-input-focus rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 transition-all">
 <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl">lock</span>
-<input class="w-full h-14 pl-12 pr-12 bg-transparent border-none focus:ring-0 outline-none text-base" placeholder="••••••••" type="password"/>
+<input class="w-full h-14 pl-12 pr-12 bg-transparent border-none focus:ring-0 outline-none text-base" placeholder="••••••••" type="password" name="password"/>
 </div>
 </div>
 <div class="flex flex-col gap-2">
 <label class="text-sm font-semibold text-slate-700 dark:text-slate-300 ml-1">Confirm Password</label>
 <div class="relative ios-input-focus rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 transition-all">
 <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl">lock_reset</span>
-<input class="w-full h-14 pl-12 pr-12 bg-transparent border-none focus:ring-0 outline-none text-base" placeholder="••••••••" type="password"/>
+<input class="w-full h-14 pl-12 pr-12 bg-transparent border-none focus:ring-0 outline-none text-base" placeholder="••••••••" type="password" name="confirm_password"/>
 </div>
 </div>
 </div>
 <div class="pt-2">
-<a href="Login.html">
-<button class="w-full h-14 bg-primary text-white font-bold rounded-2xl shadow-lg shadow-primary/25 active:scale-[0.98] active:bg-primary/90 transition-all flex items-center justify-center gap-2 text-lg">
-                    Register
-                </button></a>
+    <button type="submit">Register</button>
+</form>
 </div>
 <div class="text-center pt-2">
 <p class="text-sm text-slate-500 dark:text-slate-400">
