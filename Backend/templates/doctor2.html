@@ -65,91 +65,50 @@
 <h2 class="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Access Granted (12)</h2>
 </div>
 <div class="space-y-3">
-<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 flex items-center justify-between active:bg-slate-50 dark:active:bg-slate-800 transition-colors cursor-pointer group">
+
+{% for p in patients %}
+
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 flex items-center justify-between">
+
 <div class="flex items-center gap-3">
+
 <div class="w-12 h-12 rounded-full bg-primary/5 flex items-center justify-center text-primary">
 <span class="material-symbols-outlined text-[28px]">account_circle</span>
 </div>
+
 <div>
-<p class="font-bold text-slate-900 dark:text-slate-100">Sarah Johnson</p>
-<p class="text-xs text-slate-500 dark:text-slate-400 font-mono">ID: PX-8821-SJ</p>
+<p class="font-bold text-slate-900 dark:text-slate-100">
+Patient
+</p>
+
+<p class="text-xs text-slate-500 font-mono">
+ID: {{ p[0] }}
+</p>
+
 </div>
 </div>
-<div class="flex flex-col items-end gap-2">
-<span class="text-[10px] bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 font-bold px-2.5 py-1 rounded-full border border-green-200 dark:border-green-800/50">AUTHORIZED</span>
-<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors text-sm">chevron_right</span>
-</div>
-</div>
-<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 flex items-center justify-between active:bg-slate-50 dark:active:bg-slate-800 transition-colors cursor-pointer group">
-<div class="flex items-center gap-3">
-<div class="w-12 h-12 rounded-full bg-primary/5 flex items-center justify-center text-primary">
-<span class="material-symbols-outlined text-[28px]">account_circle</span>
-</div>
+
 <div>
-<p class="font-bold text-slate-900 dark:text-slate-100">Marcus Wright</p>
-<p class="text-xs text-slate-500 dark:text-slate-400 font-mono">ID: PX-4402-MW</p>
+<span class="text-[10px] bg-green-100 text-green-600 font-bold px-2.5 py-1 rounded-full">
+AUTHORIZED
+</span>
 </div>
+
 </div>
-<div class="flex flex-col items-end gap-2">
-<span class="text-[10px] bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 font-bold px-2.5 py-1 rounded-full border border-green-200 dark:border-green-800/50">AUTHORIZED</span>
-<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors text-sm">chevron_right</span>
-</div>
-</div>
-<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 flex items-center justify-between active:bg-slate-50 dark:active:bg-slate-800 transition-colors cursor-pointer group">
-<div class="flex items-center gap-3">
-<div class="w-12 h-12 rounded-full bg-primary/5 flex items-center justify-center text-primary">
-<span class="material-symbols-outlined text-[28px]">account_circle</span>
-</div>
-<div>
-<p class="font-bold text-slate-900 dark:text-slate-100">Elena Rodriguez</p>
-<p class="text-xs text-slate-500 dark:text-slate-400 font-mono">ID: PX-1029-ER</p>
-</div>
-</div>
-<div class="flex flex-col items-end gap-2">
-<span class="text-[10px] bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 font-bold px-2.5 py-1 rounded-full border border-green-200 dark:border-green-800/50">AUTHORIZED</span>
-<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors text-sm">chevron_right</span>
-</div>
-</div>
-<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 flex items-center justify-between active:bg-slate-50 dark:active:bg-slate-800 transition-colors cursor-pointer group">
-<div class="flex items-center gap-3">
-<div class="w-12 h-12 rounded-full bg-primary/5 flex items-center justify-center text-primary">
-<span class="material-symbols-outlined text-[28px]">account_circle</span>
-</div>
-<div>
-<p class="font-bold text-slate-900 dark:text-slate-100">James Wilson</p>
-<p class="text-xs text-slate-500 dark:text-slate-400 font-mono">ID: PX-5521-JW</p>
-</div>
-</div>
-<div class="flex flex-col items-end gap-2">
-<span class="text-[10px] bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 font-bold px-2.5 py-1 rounded-full border border-green-200 dark:border-green-800/50">AUTHORIZED</span>
-<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors text-sm">chevron_right</span>
-</div>
-</div>
-<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 flex items-center justify-between active:bg-slate-50 dark:active:bg-slate-800 transition-colors cursor-pointer group">
-<div class="flex items-center gap-3">
-<div class="w-12 h-12 rounded-full bg-primary/5 flex items-center justify-center text-primary">
-<span class="material-symbols-outlined text-[28px]">account_circle</span>
-</div>
-<div>
-<p class="font-bold text-slate-900 dark:text-slate-100">Emma Thompson</p>
-<p class="text-xs text-slate-500 dark:text-slate-400 font-mono">ID: PX-9923-ET</p>
-</div>
-</div>
-<div class="flex flex-col items-end gap-2">
-<span class="text-[10px] bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 font-bold px-2.5 py-1 rounded-full border border-green-200 dark:border-green-800/50">AUTHORIZED</span>
-<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors text-sm">chevron_right</span>
-</div>
-</div>
+
+{% endfor %}
+
 </div>
 </section>
+
 </main>
 <nav class="fixed bottom-0 left-0 right-0 z-[100] bg-white/90 dark:bg-slate-950/90 ios-blur border-t border-slate-200 dark:border-slate-800 pb-8 pt-2 px-6">
 <div class="max-w-md mx-auto flex justify-between items-center">
-<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-600" href="doctor1.html">
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-600" href="/doctor">
 <span class="material-symbols-outlined">home</span>
 <span class="text-[10px] font-medium">Home</span>
 </a>
-<a class="flex flex-col items-center gap-1 text-primary" href="doctor2.html">
+<a class="flex flex-col items-center gap-1 text-primary" href="/doctor/patients">
 <span class="material-symbols-outlined">groups</span>
 <span class="text-[10px] font-bold">Patients</span>
 </a>

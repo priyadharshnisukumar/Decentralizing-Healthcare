@@ -49,13 +49,21 @@ body {
       <h1 class="text-2xl font-bold tracking-tight">Doctor Dashboard</h1>
       <p class="text-sm text-slate-500 dark:text-slate-400">Request patient access</p>
     </div>
-    <a href="login.html" class="text-primary font-semibold text-base active:opacity-60">
+    <a href="/login" class="text-primary font-semibold text-base active:opacity-60">
       Logout
     </a>
   </div>
 </header>
 
 <main class="max-w-md mx-auto p-4 pb-32 space-y-6">
+  
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="bg-green-500 text-white px-6 py-3 rounded-xl shadow mb-4">
+      {{ messages[0] }}
+    </div>
+  {% endif %}
+{% endwith %}
 
 <!-- REQUEST ACCESS SECTION -->
 <section class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-5">
@@ -67,9 +75,23 @@ body {
   </div>
 
   <div class="space-y-4">
-    <input class="w-full bg-slate-50 dark:bg-slate-950 border rounded-lg py-3 px-4 focus:ring-2 focus:ring-primary outline-none"
-           placeholder="e.g. PX-2049-BC" type="text"/>
-           <button onclick="requestAccess()" class="w-full bg-primary text-white font-bold py-3.5 rounded-lg shadow-md shadow-primary/20 active:scale-[0.98] transition-transform"> Request Access </button>
+    <form action="/request_access" method="POST" class="space-y-4">
+
+<input 
+name="patient_id"
+class="w-full bg-slate-50 dark:bg-slate-950 border rounded-lg py-3 px-4 focus:ring-2 focus:ring-primary outline-none"
+placeholder="e.g. PX-2049-BC"
+type="text"
+required
+/>
+
+<button 
+type="submit"
+class="w-full bg-primary text-white font-bold py-3.5 rounded-lg shadow-md shadow-primary/20 active:scale-[0.98] transition-transform">
+Request Access
+</button>
+
+</form>
            
   </div>
 </section>
@@ -79,11 +101,11 @@ body {
   <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
     Recent Patients
   </h2>
-<a href="doctor2.html"> <button class="text-primary text-xs font-semibold">View All</button> </a> </div>
+<a href="/doctor/patients"> <button class="text-primary text-xs font-semibold">View All</button> </a> </div>
   <div class="space-y-2">
 
     <!-- PATIENT CARD (Clickable) -->
-    <a href="doctor3.html" class="block">
+    <a href="/doctor/patientdetails" class="block">
       <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 flex items-center justify-between hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer">
 
         <div class="flex items-center gap-3">
@@ -105,22 +127,9 @@ body {
 </section>
 
 </main>
-<nav class="fixed bottom-0 left-0 right-0 z-[100] bg-white/90 dark:bg-slate-950/90 ios-blur border-t border-slate-200 dark:border-slate-800 pb-8 pt-2 px-6"> <div class="max-w-md mx-auto flex justify-between items-center"> <a class="flex flex-col items-center gap-1 text-primary" href="doctor1.html"> <span class="material-symbols-outlined">home</span> <span class="text-[10px] font-bold">Home</span> </a> <a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-600" href="doctor2.html"> <span class="material-symbols-outlined">groups</span> <span class="text-[10px] font-medium">Patients</span> </a> </div> </nav>
+<nav class="fixed bottom-0 left-0 right-0 z-[100] bg-white/90 dark:bg-slate-950/90 ios-blur border-t border-slate-200 dark:border-slate-800 pb-8 pt-2 px-6"> <div class="max-w-md mx-auto flex justify-between items-center"> <a class="flex flex-col items-center gap-1 text-primary" href="/doctor"> <span class="material-symbols-outlined">home</span> <span class="text-[10px] font-bold">Home</span> </a> <a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-600" href="/doctor/patients"> <span class="material-symbols-outlined">groups</span> <span class="text-[10px] font-medium">Patients</span> </a> </div> </nav>
 
-<!-- SUCCESS MESSAGE -->
-<div id="successMessage"
-     class="hidden fixed inset-0 flex items-start justify-end p-6 pointer-events-none z-[9999]">
-  <div class="bg-green-500 text-white px-6 py-3 rounded-xl shadow-2xl">
-    Request Sent Successfully!
-  </div>
-</div>
-<div id="successMessage">
-           class="hidden fixed top-6 right-6 z-[9999]">
-        <div class="bg-green-500 text-white px-6 py-3 rounded-xl shadow-2xl">
-          Request Sent Successfully!
-        </div>
-      </div>
-<script>
+
 function requestAccess() {
   var message = document.getElementById("successMessage");
   message.classList.remove("hidden");

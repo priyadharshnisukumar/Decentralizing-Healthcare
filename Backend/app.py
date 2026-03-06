@@ -1,8 +1,9 @@
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for,flash
 import sqlite3
 from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
+app.secret_key = "supersecretkey123" 
 
 DATABASE = 'healthcare.db'
 
@@ -31,6 +32,15 @@ def create_tables():
             name TEXT NOT NULL,
             email TEXT UNIQUE NOT NULL,
             password TEXT NOT NULL
+        )
+    """)
+    # Request Access Table
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS access_requests (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            doctor_id INTEGER,
+            patient_id TEXT,
+            status TEXT DEFAULT 'pending'
         )
     """)
 
@@ -193,6 +203,50 @@ def patient_records():
 @app.route('/patient/prescriptions')
 def patient_prescriptions():
     return render_template('patient5.html')
+
+
+@app.route('/request_access', methods=['POST'])
+def request_access():
+
+    patient_id = request.form['patient_id']
+    
+    doctor_id = 1   # temporary (later from login session)
+
+    conn = sqlite3.connect(DATABASE)
+    cursor = conn.cursor()
+
+    cursor.execute("""
+    INSERT INTO access_requests (doctor_id, patient_id)
+    VALUES (?, ?)
+    """, (doctor_id, patient_id))
+
+    conn.commit()
+    conn.close()
+    flash("Access request sent successfully")
+
+    return redirect(url_for('doctor_dashboard'))
+
+@app.route('/doctor/patients')
+def doctor_patients():
+
+    doctor_id = 1   # temporary (later from login session)
+
+    conn = sqlite3.connect(DATABASE)
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT patient_id
+        FROM access_requests
+        WHERE doctor_id = ? AND status = 'approved'
+    """, (doctor_id,))
+
+    patients = cursor.fetchall()
+
+    conn.close()
+
+    return render_template('doctor2.html', patients=patients)
+
+
 # -----------------------------
 # Run App
 # -----------------------------
