@@ -1,8 +1,15 @@
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, session
 import sqlite3
 from werkzeug.security import generate_password_hash, check_password_hash
+import os
+from datetime import datetime
+from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
+app.secret_key = "your_secret_key"
+UPLOAD_FOLDER = "uploads"
+app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
+
 
 DATABASE = 'healthcare.db'
 
@@ -43,6 +50,29 @@ def create_tables():
             password TEXT NOT NULL
         )
     """)
+
+    # Access Requests Table
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS access_requests (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            requester TEXT,
+            role TEXT,
+            patient_email TEXT,
+            status TEXT
+        )
+    """)
+
+    # Medical Records Table
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS medical_records (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            patient_email TEXT,
+            doctor_email TEXT,
+            record_name TEXT,
+            file_path TEXT,
+            upload_date TEXT
+    )
+""")
 
     conn.commit()
     conn.close()
@@ -99,7 +129,7 @@ def register():
 @app.route('/login', methods=['GET', 'POST'])
 def login():
 
-    error = None   # ✅ define error
+    error = None
 
     if request.method == 'POST':
 
@@ -115,6 +145,8 @@ def login():
             user = cursor.fetchone()
 
             if user and check_password_hash(user[3], password):
+                session["email"] = email
+                session["role"] = "patient"
                 conn.close()
                 return redirect(url_for('patient_dashboard'))
 
@@ -123,6 +155,8 @@ def login():
             user = cursor.fetchone()
 
             if user and check_password_hash(user[3], password):
+                session["email"] = email
+                session["role"] = "doctor"
                 conn.close()
                 return redirect(url_for('doctor_dashboard'))
 
@@ -131,6 +165,8 @@ def login():
             user = cursor.fetchone()
 
             if user and check_password_hash(user[3], password):
+                session["email"] = email
+                session["role"] = "pharmacy"
                 conn.close()
                 return redirect(url_for('pharmacy_dashboard'))
 
@@ -138,7 +174,6 @@ def login():
         error = "Invalid email or password"
 
     return render_template('login.html', error=error)
-
 # -----------------------------
 # Dashboards
 # -----------------------------
@@ -156,7 +191,103 @@ def doctor_dashboard():
 def pharmacy_dashboard():
     return render_template('pharmacy1.html')
 
+@app.route('/patient_requests')
+def patient_requests():
 
+    conn = sqlite3.connect(DATABASE)
+    cursor = conn.cursor()
+
+    cursor.execute("SELECT * FROM access_requests WHERE status='pending'")
+    requests = cursor.fetchall()
+
+    conn.close()
+
+    return render_template('patient2.html', requests=requests)
+@app.route('/approve/<int:req_id>', methods=['POST'])
+def approve_request(req_id):
+
+    conn = sqlite3.connect(DATABASE)
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "UPDATE access_requests SET status='approved' WHERE id=?",
+        (req_id,)
+    )
+
+    conn.commit()
+    conn.close()
+
+    return redirect(url_for('patient_requests'))
+@app.route('/decline/<int:req_id>', methods=['POST'])
+def decline_request(req_id):
+
+    conn = sqlite3.connect(DATABASE)
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "DELETE FROM access_requests WHERE id=?",
+        (req_id,)
+    )
+
+    conn.commit()
+    conn.close()
+
+    return redirect(url_for('patient_requests'))
+@app.route("/patient_revoke")
+def patient_revoke():
+
+    patient_email = session.get("email")
+
+    conn = sqlite3.connect(DATABASE)
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT id, requester, role
+        FROM access_requests
+        WHERE patient_email=? AND status='approved'
+    """, (patient_email,))
+
+    granted = cursor.fetchall()
+
+    conn.close()
+
+    return render_template("patient3.html", granted=granted)
+
+@app.route("/upload_record", methods=["POST"])
+def upload_record():
+
+    patient_email = request.form["patient_email"]
+    doctor_email = session.get("email")
+
+    file = request.files["file"]
+
+    if file:
+
+        filename = secure_filename(file.filename)
+
+        filepath = os.path.join(app.config["UPLOAD_FOLDER"], filename)
+
+        file.save(filepath)
+
+        conn = sqlite3.connect(DATABASE)
+        cursor = conn.cursor()
+
+        cursor.execute("""
+            INSERT INTO medical_records
+            (patient_email, doctor_email, record_name, file_path, upload_date)
+            VALUES (?, ?, ?, ?, ?)
+        """, (
+            patient_email,
+            doctor_email,
+            filename,
+            filepath,
+            datetime.now().strftime("%Y-%m-%d")
+        ))
+
+        conn.commit()
+        conn.close()
+
+    return "Record Uploaded"
 
 # -----------------------------
 # Patient Sub Pages
@@ -167,19 +298,33 @@ def patient_grant():
     return render_template('patient2.html')
 
 
-@app.route('/patient/revoke')
-def patient_revoke():
-    return render_template('patient3.html')
-
-
 @app.route('/patient/records')
 def patient_records():
-    return render_template('patient4.html')
+
+    patient_email = session.get("email")
+
+    conn = sqlite3.connect(DATABASE)
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT record_name, upload_date
+        FROM medical_records
+        WHERE patient_email=?
+        ORDER BY id DESC
+    """, (patient_email,))
+
+    records = cursor.fetchall()
+
+    conn.close()
+
+    return render_template("patient4.html", records=records)
 
 
 @app.route('/patient/prescriptions')
 def patient_prescriptions():
     return render_template('patient5.html')
+
+
 # -----------------------------
 # Run App
 # -----------------------------
