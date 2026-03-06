@@ -156,6 +156,19 @@ def doctor_dashboard():
 def pharmacy_dashboard():
     return render_template('pharmacy1.html')
 
+@app.route('/pharmacy/home')
+def pharmacy_home():
+    return render_template('pharmacy1.html')
+
+
+@app.route('/pharmacy/patients')
+def pharmacy_patients():
+    return render_template('pharmacy2.html')
+
+
+@app.route('/pharmacy/logs')
+def pharmacy_logs():
+    return render_template('pharmacy3.html')
 
 
 # -----------------------------
