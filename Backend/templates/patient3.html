@@ -69,72 +69,51 @@
                 </p>
 </div>
 <div class="space-y-4">
+
+{% for user in granted %}
+
 <article class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 p-4 overflow-hidden">
+
 <div class="flex items-center gap-4 mb-4">
+
 <div class="size-12 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400 overflow-hidden shrink-0">
 <span class="material-symbols-outlined text-3xl">account_circle</span>
 </div>
+
 <div class="flex-1 min-w-0">
-<h3 class="font-bold text-base truncate">Dr. Alice Smith</h3>
+
+<h3 class="font-bold text-base truncate">
+{{ user[1] }}
+</h3>
+
 <p class="text-xs text-slate-500 flex items-center gap-1">
-<span class="material-symbols-outlined text-[14px]">location_on</span>
-                                City General Hospital
-                            </p>
+<span class="material-symbols-outlined text-[14px]">medical_services</span>
+{{ user[2] }}
+</p>
+
 <p class="text-[10px] font-semibold text-primary mt-1 flex items-center gap-1">
 <span class="material-symbols-outlined text-[12px]">check_circle</span>
-                                Granted: Oct 12, 2023
-                            </p>
+Access Granted
+</p>
+
 </div>
 </div>
+
+<form action="/revoke/{{ user[0] }}" method="POST">
+
 <button class="w-full py-2.5 rounded-lg border border-danger/30 text-danger font-bold text-sm hover:bg-danger/5 active:bg-danger/10 transition-colors flex items-center justify-center gap-2">
+
 <span class="material-symbols-outlined text-sm">person_remove</span>
-                        Revoke Access
-                    </button>
+Revoke Access
+
+</button>
+
+</form>
+
 </article>
-<article class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 p-4 overflow-hidden">
-<div class="flex items-center gap-4 mb-4">
-<div class="size-12 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400 overflow-hidden shrink-0">
-<span class="material-symbols-outlined text-3xl">account_circle</span>
-</div>
-<div class="flex-1 min-w-0">
-<h3 class="font-bold text-base truncate">Dr. Robert Chen</h3>
-<p class="text-xs text-slate-500 flex items-center gap-1">
-<span class="material-symbols-outlined text-[14px]">location_on</span>
-                                North Medical Center
-                            </p>
-<p class="text-[10px] font-semibold text-primary mt-1 flex items-center gap-1">
-<span class="material-symbols-outlined text-[12px]">check_circle</span>
-                                Granted: Aug 05, 2023
-                            </p>
-</div>
-</div>
-<button class="w-full py-2.5 rounded-lg border border-danger/30 text-danger font-bold text-sm hover:bg-danger/5 active:bg-danger/10 transition-colors flex items-center justify-center gap-2">
-<span class="material-symbols-outlined text-sm">person_remove</span>
-                        Revoke Access
-                    </button>
-</article>
-<article class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 p-4 overflow-hidden">
-<div class="flex items-center gap-4 mb-4">
-<div class="size-12 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400 overflow-hidden shrink-0">
-<span class="material-symbols-outlined text-3xl">account_circle</span>
-</div>
-<div class="flex-1 min-w-0">
-<h3 class="font-bold text-base truncate">Dr. Sarah Johnson</h3>
-<p class="text-xs text-slate-500 flex items-center gap-1">
-<span class="material-symbols-outlined text-[14px]">location_on</span>
-                                West Wellness Clinic
-                            </p>
-<p class="text-[10px] font-semibold text-primary mt-1 flex items-center gap-1">
-<span class="material-symbols-outlined text-[12px]">check_circle</span>
-                                Granted: Jan 20, 2024
-                            </p>
-</div>
-</div>
-<button class="w-full py-2.5 rounded-lg border border-danger/30 text-danger font-bold text-sm hover:bg-danger/5 active:bg-danger/10 transition-colors flex items-center justify-center gap-2">
-<span class="material-symbols-outlined text-sm">person_remove</span>
-                        Revoke Access
-                    </button>
-</article>
+
+{% endfor %}
+
 </div>
 <p class="text-center text-xs text-slate-500 dark:text-slate-400 pt-4">
                 Revoking access will immediately prevent the provider from viewing any future updates to your records.
