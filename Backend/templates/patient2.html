@@ -1,143 +1,141 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html lang="en">
+<head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Patient Grant Access List</title>
+
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
 <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        "primary": "#137fec",
-                        "background-light": "#f6f7f8",
-                        "background-dark": "#101922",
-                    },
-                    fontFamily: {
-                        "display": ["Inter", "sans-serif"]
-                    },
-                    borderRadius: {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
-                    },
-                },
-            },
-        }
-    </script>
+tailwind.config = {
+darkMode: "class",
+theme: {
+extend: {
+colors: {
+"primary": "#137fec",
+"background-light": "#f6f7f8",
+"background-dark": "#101922",
+},
+fontFamily: {
+"display": ["Inter", "sans-serif"]
+},
+borderRadius: {
+"DEFAULT": "0.25rem",
+"lg": "0.5rem",
+"xl": "0.75rem",
+"full": "9999px"
+},
+},
+},
+}
+</script>
+
 <style type="text/tailwindcss">
-        body {
-            font-family: 'Inter', sans-serif;
-            -webkit-tap-highlight-color: transparent;
-            min-height: 100dvh;
-        }
-        .ios-blur {
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-        }
-    </style>
+body {
+font-family: 'Inter', sans-serif;
+-webkit-tap-highlight-color: transparent;
+min-height: 100dvh;
+}
+
+.ios-blur {
+backdrop-filter: blur(20px);
+-webkit-backdrop-filter: blur(20px);
+}
+</style>
+
 <style>
-    body {
-      min-height: max(884px, 100dvh);
-    }
-  </style>
-  </head>
+body{
+min-height:max(884px,100dvh);
+}
+</style>
+
+</head>
+
 <body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased">
+
 <div class="relative flex min-h-screen w-full flex-col overflow-x-hidden pb-24">
+
 <header class="sticky top-0 z-50 bg-white/80 dark:bg-background-dark/80 ios-blur border-b border-slate-200 dark:border-slate-800 px-4 py-4">
+
 <div class="flex items-center gap-3">
+
 <div>
-<h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Access Requests</h1>
-<p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">Manage incoming record requests</p>
+<h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+Access Requests
+</h1>
+
+<p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">
+Manage incoming record requests
+</p>
 </div>
+
 </div>
 </header>
+
 <main class="flex-1 p-4 space-y-4">
+
+{% for req in requests %}
+
 <section class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 p-4">
+
 <div class="flex items-start justify-between mb-4">
+
 <div class="flex items-center gap-3">
+
 <div class="size-12 rounded-full bg-primary/10 flex items-center justify-center text-primary border border-primary/20">
 <span class="material-symbols-outlined text-3xl">medical_services</span>
 </div>
+
 <div>
-<h3 class="font-bold text-slate-900 dark:text-white text-base">Dr. Alice Smith</h3>
-<p class="text-xs text-slate-500 dark:text-slate-400">Cardiologist • City Hospital</p>
+
+<h3 class="font-bold text-slate-900 dark:text-white text-base">
+{{ req[1] }}
+</h3>
+
+<p class="text-xs text-slate-500 dark:text-slate-400">
+{{ req[2] }}
+</p>
+
 </div>
 </div>
+
 <span class="bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider">
-                        Pending
-                    </span>
+Pending
+</span>
+
 </div>
+
 <p class="text-xs text-slate-500 dark:text-slate-400 mb-5 px-1 leading-relaxed">
-                    Requesting access to your Blood Test Reports and Heart Rate History for consultation.
-                </p>
+Requesting access to medical records
+</p>
+
 <div class="flex gap-3">
-<button class="flex-1 py-3 bg-primary text-white text-sm font-bold rounded-lg shadow-md shadow-primary/20 active:scale-95 transition-transform">
-                        Approve
-                    </button>
-<button class="flex-1 py-3 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-sm font-bold rounded-lg active:scale-95 transition-transform">
-                        Decline
-                    </button>
+
+<form action="/approve/{{ req[0] }}" method="POST" class="flex-1">
+<button class="w-full py-3 bg-primary text-white text-sm font-bold rounded-lg shadow-md shadow-primary/20 active:scale-95 transition-transform">
+Approve
+</button>
+</form>
+
+<form action="/decline/{{ req[0] }}" method="POST" class="flex-1">
+<button class="w-full py-3 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-sm font-bold rounded-lg active:scale-95 transition-transform">
+Decline
+</button>
+</form>
+
 </div>
+
 </section>
-<section class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 p-4">
-<div class="flex items-start justify-between mb-4">
-<div class="flex items-center gap-3">
-<div class="size-12 rounded-full bg-primary/10 flex items-center justify-center text-primary border border-primary/20">
-<span class="material-symbols-outlined text-3xl">stethoscope</span>
-</div>
-<div>
-<h3 class="font-bold text-slate-900 dark:text-white text-base">Dr. Marcus Chen</h3>
-<p class="text-xs text-slate-500 dark:text-slate-400">General Practitioner • North Health</p>
-</div>
-</div>
-<span class="bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider">
-                        Pending
-                    </span>
-</div>
-<p class="text-xs text-slate-500 dark:text-slate-400 mb-5 px-1 leading-relaxed">
-                    Requesting access to your Prescription History for medication renewal.
-                </p>
-<div class="flex gap-3">
-<button class="flex-1 py-3 bg-primary text-white text-sm font-bold rounded-lg shadow-md shadow-primary/20 active:scale-95 transition-transform">
-                        Approve
-                    </button>
-<button class="flex-1 py-3 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-sm font-bold rounded-lg active:scale-95 transition-transform">
-                        Decline
-                    </button>
-</div>
-</section>
-<section class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 p-4">
-<div class="flex items-start justify-between mb-4">
-<div class="flex items-center gap-3">
-<div class="size-12 rounded-full bg-primary/10 flex items-center justify-center text-primary border border-primary/20">
-<span class="material-symbols-outlined text-3xl">radiology</span>
-</div>
-<div>
-<h3 class="font-bold text-slate-900 dark:text-white text-base">Dr. Sarah Johnson</h3>
-<p class="text-xs text-slate-500 dark:text-slate-400">Radiologist • Metro Imaging</p>
-</div>
-</div>
-<span class="bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider">
-                        Pending
-                    </span>
-</div>
-<p class="text-xs text-slate-500 dark:text-slate-400 mb-5 px-1 leading-relaxed">
-                    Requesting access to previous X-Ray Scans for comparative analysis.
-                </p>
-<div class="flex gap-3">
-<button class="flex-1 py-3 bg-primary text-white text-sm font-bold rounded-lg shadow-md shadow-primary/20 active:scale-95 transition-transform">
-                        Approve
-                    </button>
-<button class="flex-1 py-3 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-sm font-bold rounded-lg active:scale-95 transition-transform">
-                        Decline
-                    </button>
-</div>
-</section>
+
+{% endfor %}
+
 </main>
+
 </div>
-</body></html>
+
+</body>
+</html>
