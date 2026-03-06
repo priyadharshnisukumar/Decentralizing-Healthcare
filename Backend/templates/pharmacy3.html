@@ -169,11 +169,11 @@
 </main>
 <nav class="fixed bottom-0 inset-x-0 bg-background-light/90 dark:bg-background-dark/90 ios-blur border-t border-slate-200 dark:border-slate-800 pb-safe">
 <div class="flex justify-around items-center h-16 max-w-md mx-auto">
-<a class="flex flex-col items-center gap-1 text-teal-600 dark:text-teal-400" href="pharmacy.html">
+<a class="flex flex-col items-center gap-1 text-teal-600 dark:text-teal-400" href="{{ url_for('pharmacy_home') }}">
 <span class="material-symbols-outlined font-variation-settings-fill-1">home</span>
 <span class="text-[10px] font-bold uppercase tracking-tight">Home</span
 </a>
-<a class="flex flex-col items-center gap-1 text-primary" href="Pharmacy2.html">
+<a class="flex flex-col items-center gap-1 text-primary" href="{{ url_for('pharmacy_patients') }}">
 <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">group</span>
 <span class="text-[10px] font-medium">Patients</span></a>
 <a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="pharmacy3.html">
