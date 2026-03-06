@@ -57,87 +57,78 @@
 </div>
 </div>
 </header>
-<div class="px-4 pt-4">
-<div class="bg-slate-200/50 dark:bg-slate-800/50 flex items-center gap-2 px-3 py-2 rounded-lg">
-<span class="material-symbols-outlined text-slate-500 text-lg">search</span>
-<input class="bg-transparent border-none focus:ring-0 text-sm w-full p-0 placeholder:text-slate-500" placeholder="Search documents..." type="text"/>
-</div>
-</div>
 <main class="flex-1 p-4 space-y-3">
+
+{% if prescriptions %}
+
+{% for p in prescriptions %}
+
 <div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 p-4 active:scale-[0.98] transition-transform">
+
 <div class="flex items-start gap-3">
+
 <div class="size-12 rounded-lg bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center text-primary shrink-0">
 <span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1">picture_as_pdf</span>
 </div>
+
 <div class="flex-1 min-w-0">
+
 <div class="flex items-center justify-between gap-2">
-<h3 class="font-semibold text-sm text-slate-900 dark:text-white truncate">Prescription_AliceSmith_Oct24.pdf</h3>
+<h3 class="font-semibold text-sm text-slate-900 dark:text-white truncate">
+{{ p[0] }}
+</h3>
 </div>
-<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Dr. Alice Smith • 2.4 MB</p>
+
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+Dr. {{ p[1] }} • {{ p[2] }}
+</p>
+
 <div class="mt-3 pt-3 border-t border-slate-50 dark:border-slate-800 flex items-center justify-between">
-<div class="flex items-center gap-1.5">
-<span class="text-[8px] font-bold text-primary uppercase tracking-widest">Secure Blockchain Hash</span>
-</div>
-<div class="flex items-center gap-3">
-<span class="material-symbols-outlined text-slate-400 text-xl">share</span>
-<span class="material-symbols-outlined text-slate-400 text-xl">download</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 p-4 active:scale-[0.98] transition-transform">
-<div class="flex items-start gap-3">
-<div class="size-12 rounded-lg bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center text-primary shrink-0">
-<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1">picture_as_pdf</span>
-</div>
-<div class="flex-1 min-w-0">
-<div class="flex items-center justify-between gap-2">
-<h3 class="font-semibold text-sm text-slate-900 dark:text-white truncate">Prescription_AliceSmith_Sep24.pdf</h3>
-</div>
-<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Dr. Alice Smith • 1.8 MB</p>
-<div class="mt-3 pt-3 border-t border-slate-50 dark:border-slate-800 flex items-center justify-between opacity-70">
+
 <div class="flex items-center gap-1.5">
 <span class="material-symbols-outlined text-[14px] text-primary">verified_user</span>
-<span class="text-[8px] font-bold text-primary uppercase tracking-widest">Secure Blockchain Hash</span>
+<span class="text-[8px] font-bold text-primary uppercase tracking-widest">
+Secure Blockchain Hash
+</span>
 </div>
+
 <div class="flex items-center gap-3">
-<span class="material-symbols-outlined text-slate-400 text-xl">share</span>
-<span class="material-symbols-outlined text-slate-400 text-xl">download</span>
+
+<a href="/download/{{ p[0] }}">
+<span class="material-symbols-outlined text-slate-400 text-xl">
+download
+</span>
+</a>
+
+</div>
+
+</div>
+
 </div>
 </div>
+
 </div>
-</div>
-</div>
-<div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 p-4 active:scale-[0.98] transition-transform">
-<div class="flex items-start gap-3">
-<div class="size-12 rounded-lg bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center text-primary shrink-0">
-<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1">description</span>
-</div>
-<div class="flex-1 min-w-0">
-<div class="flex items-center justify-between gap-2">
-<h3 class="font-semibold text-sm text-slate-900 dark:text-white truncate">Prescription_RobertChen_Aug24.pdf</h3>
-</div>
-<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Dr. Robert Chen • 3.1 MB</p>
-<div class="mt-3 pt-3 border-t border-slate-50 dark:border-slate-800 flex items-center justify-between">
-<div class="flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[14px] text-primary">verified_user</span>
-<span class="text-[8px] font-bold text-primary uppercase tracking-widest">Secure Blockchain Hash</span>
-</div>
-<div class="flex items-center gap-3">
-<span class="material-symbols-outlined text-slate-400 text-xl">share</span>
-<span class="material-symbols-outlined text-slate-400 text-xl">download</span>
-</div>
-</div>
-</div>
-</div>
-</div>
+
+{% endfor %}
+
+{% else %}
+
 <div class="flex flex-col items-center justify-center pt-8 pb-4 opacity-50 px-8">
-<span class="material-symbols-outlined text-slate-400 text-2xl mb-2">lock_outline</span>
-<p class="text-[10px] text-center text-slate-500 leading-relaxed uppercase tracking-wider font-semibold">
-                    Encrypted Ledger Records<br/>End-to-end Blockchain Verified
-                </p>
+
+<span class="material-symbols-outlined text-slate-400 text-2xl mb-2">
+folder_off
+</span>
+
+<p class="text-[12px] text-center text-slate-500 leading-relaxed uppercase tracking-wider font-semibold">
+
+No prescriptions uploaded yet
+
+</p>
+
 </div>
+
+{% endif %}
+
 </main>
 </div>
 

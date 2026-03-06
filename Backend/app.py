@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, url_for, session
+from flask import Flask, render_template, request, redirect, url_for, session, send_from_directory
 import sqlite3
 from werkzeug.security import generate_password_hash, check_password_hash
 import os
@@ -7,8 +7,9 @@ from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
 app.secret_key = "your_secret_key"
-UPLOAD_FOLDER = "uploads"
+UPLOAD_FOLDER = "uploads/prescriptions"
 app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 
 DATABASE = 'healthcare.db'
@@ -72,6 +73,18 @@ def create_tables():
             file_path TEXT,
             upload_date TEXT
     )
+""")
+    
+    #prescription
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS prescriptions (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        patient_id INTEGER,
+        doctor_name TEXT,
+        file_name TEXT,
+        file_size TEXT,
+        hash TEXT
+)
 """)
 
     conn.commit()
@@ -147,6 +160,7 @@ def login():
             if user and check_password_hash(user[3], password):
                 session["email"] = email
                 session["role"] = "patient"
+                session["patient_id"] = user[0]
                 conn.close()
                 return redirect(url_for('patient_dashboard'))
 
@@ -177,9 +191,6 @@ def login():
 # -----------------------------
 # Dashboards
 # -----------------------------
-@app.route('/patient')
-def patient_dashboard():
-    return render_template('Patient1.html')
 
 
 @app.route('/doctor')
@@ -289,6 +300,55 @@ def upload_record():
 
     return "Record Uploaded"
 
+@app.route('/patient')
+def patient_dashboard():
+
+    patient_email = session.get("email")
+
+    conn = sqlite3.connect(DATABASE)
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT record_name, upload_date
+        FROM medical_records
+        WHERE patient_email=?
+        ORDER BY id DESC
+        LIMIT 3
+    """, (patient_email,))
+
+    records = cursor.fetchall()
+
+    conn.close()
+
+    return render_template("Patient1.html", records=records)
+
+@app.route('/patient/prescriptions')
+def patient_prescriptions():
+
+    if 'patient_id' not in session:
+        return redirect(url_for('login'))
+
+    patient_id = session['patient_id']
+
+    conn = sqlite3.connect('healthcare.db')
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT file_name, doctor_name, file_size, hash
+        FROM prescriptions
+        WHERE patient_id = ?
+        ORDER BY id DESC
+    """, (patient_id,))
+
+    prescriptions = cursor.fetchall()
+
+    conn.close()
+
+    return render_template(
+        "patient5.html",
+        prescriptions=prescriptions
+    )
+
 # -----------------------------
 # Patient Sub Pages
 # -----------------------------
@@ -319,10 +379,9 @@ def patient_records():
 
     return render_template("patient4.html", records=records)
 
-
-@app.route('/patient/prescriptions')
-def patient_prescriptions():
-    return render_template('patient5.html')
+@app.route('/download/<filename>')
+def download_file(filename):
+    return send_from_directory("uploads/prescriptions", filename)
 
 
 # -----------------------------
