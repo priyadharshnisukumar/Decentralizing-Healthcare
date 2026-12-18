@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>{% block title %}DecentralizingHealthcare{% endblock %}</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: { extend: {
+      colors: {
+        "primary": "{% block primary %}#137fec{% endblock %}",
+        "background-light": "{% block bg_light %}#f0f4f8{% endblock %}",
+        "background-dark": "{% block bg_dark %}#101922{% endblock %}"
+      },
+      fontFamily: { "display": ["Inter", "sans-serif"] },
+      borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }
+    } }
+  }
+</script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display min-h-screen">
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+<div class="fixed top-3 inset-x-0 z-[200] px-4 pointer-events-none">
+  <div class="max-w-md mx-auto space-y-2">
+  {% for category, message in messages %}
+    <div data-flash role="status" class="pointer-events-auto px-5 py-3 rounded-xl shadow-lg text-sm font-semibold text-white {{ 'bg-red-500' if category == 'error' else 'bg-green-500' }}">{{ message }}</div>
+  {% endfor %}
+  </div>
+</div>
+{% endif %}
+{% endwith %}
+{% block body %}{% endblock %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

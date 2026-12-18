@@ -1,0 +1,126 @@
+{% extends "dashboard_base.html" %}
+{% from "_components.html" import csrf, badge, empty, record_row, scope_label %}
+{% block title %}Patient Dashboard | DecentralizingHealthcare{% endblock %}
+{% block heading %}Patient Dashboard{% endblock %}
+{% block initial_tab %}overview{% endblock %}
+
+{% macro card(title, icon) %}
+<section class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden mb-5">
+  <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center gap-2">
+    <span class="material-symbols-outlined text-primary">{{ icon }}</span><h2 class="font-bold text-lg">{{ title }}</h2>
+  </div>
+  {{ caller() }}
+</section>
+{% endmacro %}
+
+{% block content %}
+<div data-tab="overview">
+  {% call card('My Profile', 'account_circle') %}
+  <dl class="p-4 grid grid-cols-2 gap-3 text-sm">
+    <div><dt class="text-xs text-slate-500">Name</dt><dd class="font-semibold">{{ user.full_name }}</dd></div>
+    <div><dt class="text-xs text-slate-500">Patient ID</dt><dd class="font-semibold">{{ user.patient_code }}</dd></div>
+    <div><dt class="text-xs text-slate-500">Email</dt><dd class="font-semibold break-all">{{ user.email }}</dd></div>
+    <div><dt class="text-xs text-slate-500">Phone</dt><dd class="font-semibold">{{ user.phone }}</dd></div>
+  </dl>
+  {% endcall %}
+  <div class="grid grid-cols-3 gap-3 mb-5 text-center">
+    <div class="bg-white dark:bg-slate-900 rounded-xl p-3 border border-slate-100 dark:border-slate-800"><p class="text-2xl font-bold text-primary">{{ pending|length }}</p><p class="text-[11px] text-slate-500">Pending requests</p></div>
+    <div class="bg-white dark:bg-slate-900 rounded-xl p-3 border border-slate-100 dark:border-slate-800"><p class="text-2xl font-bold text-primary">{{ active|length }}</p><p class="text-[11px] text-slate-500">Active permissions</p></div>
+    <div class="bg-white dark:bg-slate-900 rounded-xl p-3 border border-slate-100 dark:border-slate-800"><p class="text-2xl font-bold text-primary">{{ records|length }}</p><p class="text-[11px] text-slate-500">Documents</p></div>
+  </div>
+  {% call card('Recent Documents', 'folder_shared') %}
+  <div class="divide-y divide-slate-50 dark:divide-slate-800">
+    {% for r in records[:3] %}{{ record_row(r) }}{% else %}{{ empty('folder_off', 'No documents yet. Doctors you authorize will add them here.') }}{% endfor %}
+  </div>
+  {% endcall %}
+</div>
+
+<div data-tab="requests">
+  {% call card('Access Requests', 'notifications') %}
+  <div class="divide-y divide-slate-100 dark:divide-slate-800">
+  {% for req in pending %}
+    <div class="p-4 space-y-3">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <p class="font-semibold">{{ 'Dr. ' if req.requester.is_doctor }}{{ req.requester.full_name }}</p>
+          <p class="text-xs text-slate-500">{{ req.requester.role_label }} • {{ req.requester.organization }}</p>
+          <p class="text-xs text-slate-500">Requested {{ req.created_at|dt }}</p>
+        </div>
+        {{ badge('pending') }}
+      </div>
+      <p class="text-sm bg-slate-50 dark:bg-slate-950 rounded-lg p-3"><span class="text-xs font-bold uppercase text-slate-400 block">Reason</span>{{ req.reason }}</p>
+      <p class="text-xs text-slate-500">Asking for: <strong>{{ scope_label(req.requested_scope) }}</strong>. You are never required to grant access.</p>
+      <form method="POST" action="{{ url_for('patient.approve', request_id=req.id) }}" class="space-y-2">
+        {{ csrf() }}
+        {% if req.requester.is_doctor %}
+        <select name="scope" data-scope-select class="w-full rounded-lg border-slate-200 dark:bg-slate-950 text-sm">
+          <option value="all_records">Grant access to all my records</option>
+          <option value="specific_record">Grant access to one record only</option>
+        </select>
+        <select name="record_id" data-record-select hidden class="w-full rounded-lg border-slate-200 dark:bg-slate-950 text-sm">
+          {% for r in current_records %}<option value="{{ r.id }}">{{ r.title }} ({{ r.type_label }}, {{ r.created_at|dt }})</option>{% else %}<option value="">You have no records yet</option>{% endfor %}
+        </select>
+        {% endif %}
+        <select name="duration_days" class="w-full rounded-lg border-slate-200 dark:bg-slate-950 text-sm">
+          {% for d in durations %}<option value="{{ d }}" {{ 'selected' if d == 30 }}>{{ 'No expiry' if d == 0 else ('Expires in 24 hours' if d == 1 else 'Expires in ' ~ d ~ ' days') }}</option>{% endfor %}
+        </select>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="submit" class="py-2.5 rounded-lg bg-primary text-white font-bold text-sm">Approve</button>
+          <button type="submit" formaction="{{ url_for('patient.reject', request_id=req.id) }}" class="py-2.5 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold text-sm">Reject</button>
+        </div>
+      </form>
+    </div>
+  {% else %}{{ empty('inbox', 'No pending requests.') }}{% endfor %}
+  </div>
+  {% endcall %}
+  {% if history %}
+  {% call card('Recent Decisions', 'history') %}
+  <div class="divide-y divide-slate-100 dark:divide-slate-800">
+    {% for req in history %}
+    <div class="p-4 flex justify-between items-center text-sm">
+      <div><p class="font-semibold">{{ req.requester.full_name }}</p><p class="text-xs text-slate-500">{{ req.requester.role_label }} • {{ req.responded_at|dt }}</p></div>{{ badge(req.access_state) }}
+    </div>
+    {% endfor %}
+  </div>
+  {% endcall %}
+  {% endif %}
+</div>
+
+<div data-tab="access">
+  {% call card('Who Can Access My Data', 'admin_panel_settings') %}
+  <div class="divide-y divide-slate-100 dark:divide-slate-800">
+    {% for perm in active %}
+    <div class="p-4 flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <p class="font-semibold">{{ 'Dr. ' if perm.grantee.is_doctor }}{{ perm.grantee.full_name }}</p>
+        <p class="text-xs text-slate-500">{{ perm.grantee.role_label }} • {{ perm.grantee.organization }}</p>
+        <p class="text-xs text-slate-500">{{ scope_label(perm.scope) }}{% if perm.record %}: {{ perm.record.title }}{% endif %}</p>
+        <p class="text-xs text-slate-500">Granted {{ perm.granted_at|dt }} • {{ ('Expires ' ~ (perm.expires_at|dt)) if perm.expires_at else 'No expiry' }}</p>
+      </div>
+      <form method="POST" action="{{ url_for('patient.revoke', permission_id=perm.id) }}" data-confirm="Revoke access for {{ perm.grantee.full_name }}? They lose access immediately.">
+        {{ csrf() }}
+        <button type="submit" class="flex items-center gap-1 px-3 py-2 rounded-lg bg-red-50 text-red-600 font-bold text-sm"><span class="material-symbols-outlined text-[18px]">person_remove</span>Revoke</button>
+      </form>
+    </div>
+    {% else %}{{ empty('lock', 'No one currently has access to your records.') }}{% endfor %}
+  </div>
+  {% endcall %}
+</div>
+
+<div data-tab="records">
+  {% for title, icon, items, empty_text in [('Prescriptions', 'prescriptions', by_type.prescriptions, 'No prescriptions yet.'), ('Medical Reports', 'lab_profile', by_type.reports, 'No reports yet.'), ('Consultation Records', 'stethoscope', by_type.consultations, 'No consultation records yet.')] %}
+  {% call card(title, icon) %}
+  <div class="divide-y divide-slate-50 dark:divide-slate-800">
+    {% for r in items %}{{ record_row(r) }}{% else %}{{ empty("folder_off", empty_text) }}{% endfor %}
+  </div>
+  {% endcall %}
+  {% endfor %}
+</div>
+{% endblock %}
+
+{% block nav %}
+{{ nav_btn('overview', 'home', 'Home') }}
+{{ nav_btn('requests', 'notifications', 'Requests', pending|length) }}
+{{ nav_btn('access', 'admin_panel_settings', 'Access') }}
+{{ nav_btn('records', 'folder_shared', 'Records') }}
+{% endblock %}

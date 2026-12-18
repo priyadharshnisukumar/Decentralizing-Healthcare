@@ -1,0 +1,22 @@
+/* Styles that Tailwind utility classes alone don't cover (moved out of the old inline <style> blocks). */
+body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+.ios-blur { -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+.ios-shadow { box-shadow: 0 4px 20px -2px rgba(0,0,0,.05), 0 2px 10px -1px rgba(0,0,0,.03); }
+
+/* Role selector pills (login / register) */
+.role-selector input:checked + label { background: #fff; color: #137fec; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.dark .role-selector input:checked + label { background: #334155; }
+
+/* Dashboard tabs */
+[data-tab] { display: none; }
+[data-tab].is-active { display: block; }
+.tab-btn { color: #94a3b8; }
+.tab-btn.is-active { color: #137fec; }
+
+/* Loading spinner used on buttons and the search box */
+.spinner { width: 1rem; height: 1rem; border: 2px solid currentColor; border-right-color: transparent;
+           border-radius: 9999px; display: inline-block; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+[hidden] { display: none !important; }
+.invalid-text { color: #dc2626; font-size: .75rem; margin: .25rem .25rem 0; }

@@ -1,0 +1,46 @@
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+
+{% macro badge(state) %}
+{% set styles = {
+  'pending': 'bg-amber-100 text-amber-700', 'approved': 'bg-primary/10 text-primary',
+  'active': 'bg-green-100 text-green-700', 'rejected': 'bg-red-100 text-red-700',
+  'revoked': 'bg-red-100 text-red-700', 'expired': 'bg-slate-200 text-slate-600'} %}
+<span class="text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider {{ styles.get(state, 'bg-slate-100 text-slate-600') }}">{{ state }}</span>
+{% endmacro %}
+
+{% macro empty(icon, text) %}
+<div class="p-6 text-center text-sm text-slate-500">
+  <span class="material-symbols-outlined text-4xl text-slate-300 block mb-1">{{ icon }}</span>{{ text }}
+</div>
+{% endmacro %}
+
+{% macro scope_label(scope) -%}
+{{ {'all_records': 'All records', 'specific_record': 'One record', 'prescriptions_only': 'Prescriptions only'}[scope] }}
+{%- endmacro %}
+
+{# One document row with View / Download. Authorization is re-checked by the server on click. #}
+{% macro record_row(r, show_uploader=True) %}
+<div class="flex items-center justify-between gap-3 p-4">
+  <div class="flex items-center gap-3 min-w-0">
+    <div class="size-10 shrink-0 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+      <span class="material-symbols-outlined">{{ 'prescriptions' if r.is_prescription else 'description' }}</span>
+    </div>
+    <div class="min-w-0">
+      <p class="font-semibold text-sm truncate">{{ r.title }}</p>
+      <p class="text-xs text-slate-500">
+        {{ r.type_label }} • {{ r.created_at|dt }}{% if show_uploader %} • Dr. {{ r.uploaded_by.full_name }}{% endif %}
+      </p>
+      <p class="text-[10px] text-slate-400 mt-0.5">
+        v{{ r.version }}{% if r.is_superseded %} • <span class="text-amber-600 font-semibold">replaced by a newer version</span>{% endif %}
+        • SHA-256 {{ r.sha256_hash[:12] }}…
+      </p>
+    </div>
+  </div>
+  <div class="flex gap-1 shrink-0">
+    <a href="{{ url_for('records.file', record_id=r.id) }}" target="_blank" rel="noopener" title="View"
+       class="p-2 rounded-full text-primary hover:bg-primary/10"><span class="material-symbols-outlined">visibility</span></a>
+    <a href="{{ url_for('records.file', record_id=r.id, download=1) }}" title="Download"
+       class="p-2 rounded-full text-primary hover:bg-primary/10"><span class="material-symbols-outlined">download</span></a>
+  </div>
+</div>
+{% endmacro %}

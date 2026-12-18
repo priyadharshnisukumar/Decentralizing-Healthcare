@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "_components.html" import csrf %}
+{% macro nav_btn(tab, icon, label, count=0) %}
+<button type="button" data-tab-target="{{ tab }}" class="tab-btn relative flex flex-col items-center gap-1 px-3">
+  <span class="material-symbols-outlined">{{ icon }}</span>
+  <span class="text-[10px] font-bold">{{ label }}</span>
+  {% if count %}<span class="absolute -top-1 right-1 min-w-4 h-4 px-1 rounded-full bg-red-500 text-white text-[9px] font-bold flex items-center justify-center">{{ count }}</span>{% endif %}
+</button>
+{% endmacro %}
+{% block body %}
+<div class="relative flex min-h-screen w-full flex-col pb-28" data-initial-tab="{% block initial_tab %}{% endblock %}">
+  <header class="sticky top-0 z-50 bg-white/80 dark:bg-background-dark/80 ios-blur border-b border-slate-200 dark:border-slate-800 px-4 py-4">
+    <div class="max-w-2xl mx-auto flex items-center justify-between">
+      <div>
+        <h1 class="text-xl font-bold tracking-tight">{% block heading %}{% endblock %}</h1>
+        <p class="text-xs font-medium text-slate-500 mt-0.5">{{ current_user.full_name }}{% if current_user.organization %} • {{ current_user.organization }}{% endif %}</p>
+      </div>
+      <form method="POST" action="{{ url_for('auth.logout') }}">
+        {{ csrf() }}
+        <button type="submit" class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-primary font-semibold text-sm active:bg-slate-200">
+          <span class="material-symbols-outlined text-[18px]">logout</span> Logout
+        </button>
+      </form>
+    </div>
+  </header>
+  <main class="flex-1 w-full max-w-2xl mx-auto p-4">
+    {% block content %}{% endblock %}
+  </main>
+  <nav class="fixed bottom-0 inset-x-0 z-[100] bg-white/90 dark:bg-slate-950/90 ios-blur border-t border-slate-200 dark:border-slate-800 pb-6 pt-2 px-6">
+    <div class="max-w-2xl mx-auto flex justify-around items-center">{% block nav %}{% endblock %}</div>
+  </nav>
+</div>
+{% endblock %}
