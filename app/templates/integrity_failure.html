@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Security Alert{% endblock %}
+{% block body %}
+<main class="min-h-screen flex flex-col items-center justify-center px-6 text-center">
+  <span class="material-symbols-outlined text-6xl text-red-500 mb-3">gpp_bad</span>
+  <h1 class="text-2xl font-bold text-red-600">⚠ Security Alert</h1>
+  <p class="text-slate-600 dark:text-slate-300 mt-3 max-w-sm">
+    The document “{{ record.title }}” failed its integrity check (encryption or SHA-256 verification),
+    so it was not opened. It may have been modified after upload. This event has been logged.
+  </p>
+  <a href="{{ url_for('auth.index') }}" class="mt-6 inline-flex px-6 py-3 rounded-xl bg-primary text-white font-bold">Back to home</a>
+</main>
+{% endblock %}

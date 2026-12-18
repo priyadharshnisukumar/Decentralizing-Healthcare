@@ -1,0 +1,22 @@
+# Environment and secrets
+.env
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+venv/
+.venv/
+
+# Local data (never commit medical data or databases)
+instance/*.db
+instance/*.sqlite3
+uploads/*
+!uploads/.gitkeep
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

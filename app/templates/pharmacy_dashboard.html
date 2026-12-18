@@ -1,0 +1,83 @@
+{% extends "dashboard_base.html" %}
+{% from "_components.html" import csrf, badge, empty, record_row %}
+{% from "_requester_blocks.html" import search_and_request with context %}
+{% block title %}Pharmacy Dashboard | DecentralizingHealthcare{% endblock %}
+{% block heading %}Pharmacy Dashboard{% endblock %}
+{% block initial_tab %}{{ tab }}{% endblock %}
+
+{% block content %}
+{% if not verified %}
+<div class="mb-4 rounded-xl bg-amber-50 text-amber-800 p-4 text-sm font-medium">Account pending verification. Patient search and access requests are disabled until an administrator verifies you.</div>
+{% endif %}
+
+<div data-tab="find">{{ search_and_request(url_for('pharmacy.create_request'), 'prescription access') }}</div>
+
+<div data-tab="prescriptions">
+  <section class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden mb-5">
+    <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 p-4 border-b border-slate-100 dark:border-slate-800">Authorized Patients</h2>
+    <div class="divide-y divide-slate-100 dark:divide-slate-800">
+      {% for patient, perm in approved %}
+      <a href="{{ url_for('pharmacy.dashboard', patient=patient.id) }}" class="flex items-center justify-between p-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 {{ 'bg-primary/5' if selected and selected.id == patient.id }}">
+        <div class="flex items-center gap-3"><span class="material-symbols-outlined text-primary">person</span>
+          <div><p class="font-semibold">{{ patient.full_name }}</p><p class="text-xs text-slate-500">{{ patient.email }}</p></div></div>
+        {{ badge('active') }}
+      </a>
+      {% else %}{{ empty('groups', 'No approved patients yet. Send a request from the Find tab.') }}{% endfor %}
+    </div>
+  </section>
+
+  {% if selected %}
+  <section class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+    <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary">prescriptions</span>
+      <div><h2 class="font-bold text-lg">{{ selected.full_name }}</h2><p class="text-xs text-slate-500">{{ selected.patient_code }} • Approved prescriptions (read-only)</p></div>
+    </div>
+    <div class="divide-y divide-slate-100 dark:divide-slate-800">
+      {% for r in prescriptions %}
+      <div>
+        {{ record_row(r) }}
+        <div class="px-4 pb-4">
+          {% for d in dispensed.get(r.id, []) %}
+          <p class="text-xs text-green-700 bg-green-50 rounded px-2 py-1 mb-1">Dispensed {{ d.quantity }} × {{ d.medicine_name }} on {{ d.dispensed_at|dt }}</p>
+          {% endfor %}
+          <details class="rounded-lg border border-slate-200 dark:border-slate-700">
+            <summary class="cursor-pointer px-3 py-2 text-sm font-semibold text-primary">Record dispensing</summary>
+            <form method="POST" action="{{ url_for('pharmacy.dispense', record_id=r.id) }}" class="p-3 space-y-2">
+              {{ csrf() }}
+              <input name="medicine_name" required maxlength="120" placeholder="Medicine name" class="w-full rounded-lg border-slate-200 dark:bg-slate-950 text-sm"/>
+              <input name="quantity" type="number" min="1" max="10000" required placeholder="Quantity" class="w-full rounded-lg border-slate-200 dark:bg-slate-950 text-sm"/>
+              <input name="notes" maxlength="300" placeholder="Notes (optional)" class="w-full rounded-lg border-slate-200 dark:bg-slate-950 text-sm"/>
+              <button type="submit" class="w-full bg-primary text-white font-bold py-2.5 rounded-lg text-sm">Save dispensing record</button>
+              <p class="text-[11px] text-slate-500">This is stored separately and never changes the doctor's prescription.</p>
+            </form>
+          </details>
+        </div>
+      </div>
+      {% else %}{{ empty('medication', 'No current prescriptions for this patient.') }}{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</div>
+
+<div data-tab="history">
+  <section class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+    <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 p-4 border-b border-slate-100 dark:border-slate-800">Dispensing History</h2>
+    <div class="divide-y divide-slate-100 dark:divide-slate-800">
+      {% for d in history %}
+      <div class="p-4 text-sm">
+        <p class="font-semibold">{{ d.quantity }} × {{ d.medicine_name }}</p>
+        <p class="text-xs text-slate-500">{{ d.patient.full_name }} • {{ d.dispensed_at|dt }} • prescription #{{ d.prescription_id }}</p>
+        {% if d.notes %}<p class="text-xs text-slate-500">{{ d.notes }}</p>{% endif %}
+      </div>
+      {% else %}{{ empty('inventory_2', 'No medicines dispensed yet.') }}{% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block nav %}
+{{ nav_btn('find', 'person_search', 'Find') }}
+{{ nav_btn('prescriptions', 'prescriptions', 'Prescriptions') }}
+{{ nav_btn('history', 'history', 'History') }}
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/patient_search.js') }}"></script>{% endblock %}

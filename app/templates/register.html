@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Register | DecentralizingHealthcare{% endblock %}
+{% from "_components.html" import csrf %}
+{% macro field(name, label, icon, type='text', placeholder='', autocomplete='off') %}
+<div class="flex flex-col gap-1">
+  <label for="{{ name }}" class="text-sm font-semibold ml-1">{{ label }}</label>
+  <div class="relative rounded-2xl border {{ 'border-red-400' if errors.get(name) else 'border-slate-200 dark:border-slate-700' }} bg-slate-50 dark:bg-slate-900/50">
+    <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl">{{ icon }}</span>
+    <input id="{{ name }}" name="{{ name }}" type="{{ type }}" autocomplete="{{ autocomplete }}" placeholder="{{ placeholder }}"
+           {% if type != 'password' %}value="{{ form.get(name, '') }}"{% endif %}
+           class="w-full h-14 pl-12 pr-4 bg-transparent border-none focus:ring-0 outline-none text-base"/>
+  </div>
+  {% if errors.get(name) %}<p class="invalid-text">{{ errors[name] }}</p>{% endif %}
+</div>
+{% endmacro %}
+{% block body %}
+<main class="flex flex-col px-6 max-w-md mx-auto w-full py-10">
+  <div class="mb-8 flex flex-col items-center text-center">
+    <div class="w-20 h-20 bg-primary/10 rounded-3xl flex items-center justify-center mb-6 border border-primary/20">
+      <span class="material-symbols-outlined text-primary text-5xl">shield_with_heart</span>
+    </div>
+    <h1 class="text-3xl font-bold tracking-tight">Create Account</h1>
+    <p class="mt-2 text-slate-500 text-sm font-medium">Join the Decentralizing Healthcare network</p>
+  </div>
+  <form method="POST" action="{{ url_for('auth.register') }}" novalidate>
+    {{ csrf() }}
+    <div class="bg-white dark:bg-slate-800/50 p-7 rounded-[2.5rem] ios-shadow border border-slate-100 dark:border-slate-700/50 space-y-5">
+      <div class="flex flex-col gap-2.5">
+        <span class="text-[11px] font-bold uppercase tracking-[0.1em] text-slate-400 ml-1">Select Your Role</span>
+        <div class="flex p-1.5 bg-slate-100 dark:bg-slate-900 rounded-2xl role-selector">
+          {% for r in ['patient','doctor','pharmacy'] %}
+          <div class="flex-1">
+            <input class="hidden" id="role-{{ r }}" name="role" type="radio" value="{{ r }}" {{ 'checked' if form.get('role', 'patient') == r }}/>
+            <label class="flex items-center justify-center h-11 rounded-xl text-sm font-bold text-slate-500 cursor-pointer transition-all" for="role-{{ r }}">{{ r|capitalize }}</label>
+          </div>
+          {% endfor %}
+        </div>
+        {% if errors.get('role') %}<p class="invalid-text">{{ errors['role'] }}</p>{% endif %}
+      </div>
+      {{ field('full_name', 'Full Name', 'person', placeholder='John Doe', autocomplete='name') }}
+      {{ field('email', 'Email Address', 'mail', 'email', 'name@healthcare.com', 'email') }}
+      {{ field('phone', 'Phone Number', 'call', 'tel', '+91 98765 43210', 'tel') }}
+      <div id="pro-fields" class="space-y-5" hidden>
+        <div id="org-wrap">{{ field('organization', 'Hospital / Clinic / Pharmacy Name', 'domain') }}</div>
+        {{ field('license_number', 'Professional Registration No.', 'badge') }}
+        <p class="text-xs text-slate-500 ml-1">Doctor and pharmacy accounts are verified by an administrator before they can request patient access.</p>
+      </div>
+      {{ field('password', 'Password', 'lock', 'password', '8+ characters, letters and numbers', 'new-password') }}
+      {{ field('confirm_password', 'Confirm Password', 'lock_reset', 'password', '••••••••', 'new-password') }}
+      <button type="submit" class="w-full h-14 bg-primary text-white font-bold rounded-2xl ios-shadow active:scale-[0.98] transition-transform text-lg">Register</button>
+      <p class="text-center text-sm text-slate-500">Already have an account?
+        <a class="text-primary font-bold hover:underline ml-1" href="{{ url_for('auth.login') }}">Login</a></p>
+    </div>
+  </form>
+</main>
+{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+  var radios = document.querySelectorAll('input[name="role"]');
+  var pro = document.getElementById("pro-fields");
+  var orgLabel = document.querySelector('label[for="organization"]');
+  function sync() {
+    var role = document.querySelector('input[name="role"]:checked');
+    var value = role ? role.value : "patient";
+    pro.hidden = value === "patient";
+    if (orgLabel) orgLabel.textContent = value === "pharmacy" ? "Pharmacy Name" : "Hospital / Clinic Name";
+  }
+  radios.forEach(function (r) { r.addEventListener("change", sync); });
+  sync();
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Login | DecentralizingHealthcare{% endblock %}
+{% block body %}
+<main class="min-h-screen flex flex-col px-6 max-w-md mx-auto w-full justify-center py-10">
+  <div class="mb-8 flex flex-col items-center text-center">
+    <div class="w-20 h-20 bg-primary/10 rounded-2xl flex items-center justify-center mb-6">
+      <span class="material-symbols-outlined text-primary text-5xl">shield_with_heart</span>
+    </div>
+    <h1 class="text-3xl font-bold tracking-tight">Login Portal</h1>
+    <p class="mt-2 text-slate-500 text-sm">Secure, patient-controlled access to health records</p>
+  </div>
+  <form method="POST" action="{{ url_for('auth.login') }}" novalidate>
+    {% from "_components.html" import csrf %}{{ csrf() }}
+    <div class="bg-white dark:bg-slate-800/80 p-6 rounded-[2rem] ios-shadow border border-slate-100 dark:border-slate-700/50 space-y-6">
+      <div class="flex flex-col gap-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 ml-1">Access Role</span>
+        <div class="flex p-1 bg-slate-100 dark:bg-slate-900 rounded-xl role-selector">
+          {% for r in ['patient','doctor','pharmacy'] %}
+          <div class="flex-1">
+            <input class="hidden" id="role-{{ r }}" name="role" type="radio" value="{{ r }}" {{ 'checked' if form.get('role', 'patient') == r }}/>
+            <label class="flex items-center justify-center h-10 rounded-lg text-sm font-semibold text-slate-500 cursor-pointer transition-all" for="role-{{ r }}">{{ r|capitalize }}</label>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="flex flex-col gap-2">
+        <label for="email" class="text-sm font-semibold ml-1">Email Address</label>
+        <div class="relative">
+          <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl">mail</span>
+          <input id="email" name="email" type="email" required autocomplete="username" value="{{ form.get('email', '') }}" placeholder="name@healthcare.com"
+                 class="w-full h-12 pl-12 pr-4 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-base"/>
+        </div>
+      </div>
+      <div class="flex flex-col gap-2">
+        <label for="password" class="text-sm font-semibold ml-1">Password</label>
+        <div class="relative">
+          <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl">lock</span>
+          <input id="password" name="password" type="password" required autocomplete="current-password" placeholder="••••••••"
+                 class="w-full h-12 pl-12 pr-4 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-base"/>
+        </div>
+      </div>
+      <div class="pt-2 space-y-4">
+        <button type="submit" class="w-full h-14 bg-primary text-white font-bold rounded-2xl ios-shadow active:scale-[0.98] transition-transform flex items-center justify-center gap-2 text-lg">Login</button>
+        <div class="flex flex-col items-center gap-1">
+          <p class="text-sm text-slate-500">New User?</p>
+          <a href="{{ url_for('auth.register') }}" class="text-primary font-bold text-base hover:opacity-80">Register Account</a>
+        </div>
+      </div>
+    </div>
+  </form>
+  <div class="mt-10 flex items-center justify-center gap-2 bg-primary/5 py-2.5 px-5 rounded-full self-center border border-primary/10">
+    <span class="material-symbols-outlined text-primary text-lg">verified_user</span>
+    <span class="text-[11px] font-bold uppercase tracking-widest text-primary">Encrypted &amp; Integrity-Verified</span>
+  </div>
+</main>
+{% endblock %}

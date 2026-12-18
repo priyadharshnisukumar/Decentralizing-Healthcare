@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block body %}
+<main class="min-h-screen flex flex-col items-center justify-center px-6 text-center">
+  <span class="material-symbols-outlined text-6xl text-primary mb-3">{{ 'lock' if code == 403 else 'error' }}</span>
+  <p class="text-sm font-bold text-slate-400">Error {{ code }}</p>
+  <h1 class="text-2xl font-bold mt-1">{{ title }}</h1>
+  <p class="text-slate-500 mt-2 max-w-sm">{{ message }}</p>
+  <a href="{{ url_for('auth.index') }}" class="mt-6 inline-flex px-6 py-3 rounded-xl bg-primary text-white font-bold">Back to home</a>
+</main>
+{% endblock %}

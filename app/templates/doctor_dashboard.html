@@ -1,0 +1,85 @@
+{% extends "dashboard_base.html" %}
+{% from "_components.html" import csrf, badge, empty, record_row %}
+{% from "_requester_blocks.html" import search_and_request with context %}
+{% block title %}Doctor Dashboard | DecentralizingHealthcare{% endblock %}
+{% block heading %}Doctor Dashboard{% endblock %}
+{% block initial_tab %}{{ tab }}{% endblock %}
+
+{% block content %}
+{% if not verified %}
+<div class="mb-4 rounded-xl bg-amber-50 text-amber-800 p-4 text-sm font-medium">Account pending verification. Patient search and access requests are disabled until an administrator verifies you.</div>
+{% endif %}
+
+<div data-tab="find">{{ search_and_request(url_for('doctor.create_request'), 'access') }}</div>
+
+<div data-tab="patients">
+  <section class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden mb-5">
+    <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 p-4 border-b border-slate-100 dark:border-slate-800">Approved Patients</h2>
+    <div class="divide-y divide-slate-100 dark:divide-slate-800">
+      {% for patient, perm in approved %}
+      <a href="{{ url_for('doctor.dashboard', patient=patient.id) }}" class="flex items-center justify-between p-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 {{ 'bg-primary/5' if selected and selected.id == patient.id }}">
+        <div class="flex items-center gap-3"><span class="material-symbols-outlined text-primary">account_circle</span>
+          <div><p class="font-semibold">{{ patient.full_name }}</p><p class="text-xs text-slate-500">{{ patient.email }}</p></div></div>
+        {{ badge('active') }}
+      </a>
+      {% else %}{{ empty('groups', 'No approved patients yet. Send a request from the Find tab.') }}{% endfor %}
+    </div>
+  </section>
+
+  {% if selected %}
+  <section class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden mb-5">
+    <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary">folder_shared</span>
+      <div><h2 class="font-bold text-lg">{{ selected.full_name }}</h2><p class="text-xs text-slate-500">{{ selected.patient_code }} • Authorized records</p></div>
+    </div>
+    <div class="divide-y divide-slate-50 dark:divide-slate-800">
+      {% for r in records %}{{ record_row(r) }}{% else %}{{ empty('folder_off', 'No documents you are authorized to see yet.') }}{% endfor %}
+    </div>
+  </section>
+
+  <section class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-5">
+    <h2 class="font-bold text-lg flex items-center gap-2 mb-4"><span class="material-symbols-outlined text-primary">cloud_upload</span>Upload Document</h2>
+    <form method="POST" action="{{ url_for('doctor.upload', patient_id=selected.id) }}" enctype="multipart/form-data" class="space-y-3">
+      {{ csrf() }}
+      <select name="record_type" required class="w-full rounded-lg border-slate-200 dark:bg-slate-950 text-sm">
+        <option value="prescription">Prescription</option>
+        <option value="report">Medical report</option>
+        <option value="consultation">Consultation record</option>
+      </select>
+      <input name="title" required maxlength="150" placeholder="Title (e.g. Blood test, 12 Mar)" class="w-full rounded-lg border-slate-200 dark:bg-slate-950 text-sm"/>
+      <input name="notes" maxlength="500" placeholder="Notes (optional)" class="w-full rounded-lg border-slate-200 dark:bg-slate-950 text-sm"/>
+      <select name="replaces_id" class="w-full rounded-lg border-slate-200 dark:bg-slate-950 text-sm">
+        <option value="">New document</option>
+        {% for r in records if r.uploaded_by_id == user.id and not r.is_superseded %}
+        <option value="{{ r.id }}">Correction of: {{ r.title }} (v{{ r.version }}, {{ r.type_label }})</option>{% endfor %}
+      </select>
+      <input name="file" type="file" required accept=".pdf,.jpg,.jpeg,.png" class="w-full text-sm"/>
+      <p class="text-xs text-slate-500">PDF, JPG or PNG, up to 10 MB. Files are encrypted and fingerprinted with SHA-256. Corrections keep the earlier version.</p>
+      <button type="submit" class="w-full bg-primary text-white font-bold py-3.5 rounded-lg shadow-md shadow-primary/20">Upload Securely</button>
+    </form>
+  </section>
+  {% endif %}
+</div>
+
+<div data-tab="uploads">
+  <section class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+    <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 p-4 border-b border-slate-100 dark:border-slate-800">Upload History</h2>
+    <div class="divide-y divide-slate-100 dark:divide-slate-800">
+      {% for r in uploads %}
+      <div class="p-4 text-sm flex justify-between gap-3">
+        <div class="min-w-0"><p class="font-semibold truncate">{{ r.title }}</p>
+          <p class="text-xs text-slate-500">{{ r.type_label }} • {{ r.patient.full_name }} • {{ r.created_at|dt }}</p>
+          <p class="text-[10px] text-slate-400">v{{ r.version }}{% if r.is_superseded %} • replaced{% endif %} • SHA-256 {{ r.sha256_hash[:12] }}…</p></div>
+      </div>
+      {% else %}{{ empty('cloud_off', 'You have not uploaded anything yet.') }}{% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block nav %}
+{{ nav_btn('find', 'person_search', 'Find') }}
+{{ nav_btn('patients', 'groups', 'Patients') }}
+{{ nav_btn('uploads', 'history', 'Uploads') }}
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/patient_search.js') }}"></script>{% endblock %}

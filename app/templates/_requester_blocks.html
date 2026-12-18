@@ -1,0 +1,58 @@
+{# Shared by the doctor and pharmacy dashboards: patient search box + request form + request history. #}
+{% from "_components.html" import csrf, badge, empty %}
+{% macro search_and_request(form_action, noun) %}
+<section class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-5 mb-5"
+         data-patient-search data-endpoint="{{ url_for('search.patients') }}">
+  <div class="flex items-center gap-3 mb-4">
+    <div class="bg-primary/10 p-2 rounded-lg"><span class="material-symbols-outlined text-primary">person_search</span></div>
+    <h2 class="text-lg font-bold">Find a Patient</h2>
+  </div>
+  {% if not verified %}
+  <p class="text-sm bg-amber-50 text-amber-800 rounded-lg p-3">Your account is awaiting verification by an administrator. You can request patient access once it is verified.</p>
+  {% else %}
+  <div class="relative">
+    <input type="text" data-search-input autocomplete="off" maxlength="100" placeholder="Search by email or name (e.g. ani…)"
+           aria-label="Search patients" class="w-full bg-slate-50 dark:bg-slate-950 border rounded-lg py-3 px-4 pr-10 focus:ring-2 focus:ring-primary outline-none"/>
+    <span data-search-spinner hidden class="spinner absolute right-3 top-1/2 -translate-y-1/2 text-primary"></span>
+    <ul data-search-results hidden role="listbox" class="absolute z-20 mt-1 w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg max-h-72 overflow-auto"></ul>
+  </div>
+  <p data-search-status hidden class="text-xs text-slate-500 mt-2"></p>
+
+  <div data-selected hidden class="mt-4 rounded-lg border border-primary/30 bg-primary/5 p-4 flex items-start justify-between">
+    <div>
+      <p class="text-[10px] font-bold uppercase text-primary">Selected patient</p>
+      <p class="font-bold" data-sel-name></p>
+      <p class="text-sm text-slate-600 dark:text-slate-300" data-sel-email></p>
+      <p class="text-xs text-slate-500" data-sel-code></p>
+    </div>
+    <button type="button" data-clear-selection class="text-xs font-semibold text-primary">Change</button>
+  </div>
+
+  <form method="POST" action="{{ form_action }}" data-request-form hidden class="mt-4 space-y-3">
+    {{ csrf() }}
+    <input type="hidden" name="patient_id" data-patient-id value="">
+    <label class="text-sm font-semibold" for="reason">Reason for requesting {{ noun }}</label>
+    <textarea id="reason" name="reason" rows="3" required minlength="5" maxlength="500"
+              class="w-full bg-slate-50 dark:bg-slate-950 border rounded-lg py-3 px-4 focus:ring-2 focus:ring-primary outline-none"
+              placeholder="Explain why you need access"></textarea>
+    <button type="submit" class="w-full bg-primary text-white font-bold py-3.5 rounded-lg shadow-md shadow-primary/20 active:scale-[0.98] transition-transform">Send Access Request</button>
+  </form>
+  {% endif %}
+</section>
+
+<section class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+  <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 p-4 border-b border-slate-100 dark:border-slate-800">Request History</h2>
+  <div class="divide-y divide-slate-100 dark:divide-slate-800">
+    {% for req in requests %}
+    <div class="p-4 flex items-start justify-between gap-3 text-sm">
+      <div class="min-w-0">
+        <p class="font-semibold">{{ req.patient.full_name }}</p>
+        <p class="text-xs text-slate-500">{{ req.patient.email }} • {{ req.created_at|dt }}</p>
+        <p class="text-xs text-slate-500 truncate">{{ req.reason }}</p>
+      </div>
+      {{ badge(req.access_state) }}
+    </div>
+    {% else %}{{ empty('send', 'No requests sent yet.') }}{% endfor %}
+  </div>
+</section>
+{% endmacro %}
